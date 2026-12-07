@@ -707,11 +707,11 @@
       ],
       "famiglia": "A",
       "tipologia": "Un campus gratuito con docenti universitari durante la quinta, poi borse di studio per l'università in materie scientifiche, informatiche o economiche",
-      "requisiti": "Essere in quinta in una scuola superiore statale della Lombardia (vale anche per Campania, Puglia e Veneto), essere residente in Italia, avere un ISEE fino a 26.000 € e una media di almeno 6,5 alla fine della terza e della quarta. Alleghi l'ISEE, le pagelle di terza e quarta, una lettera in cui racconti perché vuoi partecipare (massimo 1.500 caratteri) e, se vuoi, una lettera di un tuo docente. I posti nel campus sono 150 per regione.",
-      "costo": "Gratis: il campus vale 4.500 € a persona e lo paga il progetto. Se superi il test finale ricevi un premio di 500 € lordi. Poi ci sono 200 borse da 5.000 € lordi (50 per regione) per chi si iscrive a una laurea triennale ammessa in un'università statale.",
+      "requisiti": "Ci si candida in quinta: se adesso sei in quarta, è un'occasione per il prossimo anno. Nell'edizione 2026/2027 servivano: essere in quinta in una scuola superiore statale della Lombardia (valeva anche per Campania, Puglia e Veneto), essere residente in Italia, avere un ISEE fino a 26.000 € e una media di almeno 6,5 alla fine della terza e della quarta. Alla domanda si allegavano l'ISEE, le pagelle di terza e quarta, una lettera in cui racconti perché vuoi partecipare (massimo 1.500 caratteri) e, se vuoi, una lettera di un tuo docente. I posti nel campus erano 150 per regione. Le regole della prossima edizione possono cambiare: qui ho scritto quelle dell'ultima.",
+      "costo": "Nell'edizione 2026/2027: gratis, perché il campus vale 4.500 € a persona e lo paga il progetto. Se superi il test finale ricevi un premio di 500 € lordi. Poi ci sono 200 borse da 5.000 € lordi (50 per regione) per chi si iscrive a una laurea triennale ammessa in un'università statale.",
       "costo_fascia": "gratuito",
       "modalita": "presenza e online",
-      "durata": "100 ore tra novembre 2026 e aprile 2027, fuori dall'orario di scuola. Per fare il test finale devi esserci almeno all'80% delle ore.",
+      "durata": "Nell'edizione 2026/2027: 100 ore tra novembre e aprile, fuori dall'orario di scuola. Per fare il test finale serviva esserci almeno all'80% delle ore.",
       "titolo_rilasciato": "Non un titolo: il premio di 500 € se superi il test e la possibilità di vincere la borsa. Con la borsa hai anche 30 ore di esercitazioni di analisi e fisica prima di iniziare l'università e un tutor per tutto il primo anno.",
       "valore_titolo": "partecipazione",
       "sbocchi": "Ti prepara alla maturità e ai test d'ingresso dell'università. Le lauree ammesse sono 23, tra cui informatica, ingegneria dell'informazione, statistica, matematica, economia, e anche turismo e beni culturali (scienze, tecnologie e diagnostica): l'elenco completo è nel bando.",
@@ -723,9 +723,9 @@
       "accessibilita_richiesta_il": null,
       "territorio": "Lombardia",
       "a_scadenza": true,
-      "nota_scadenza": "Scadenza prorogata due volte: la prima era il 25 ottobre, la seconda il 4 novembre; ora in Lombardia ci si candida fino al 20 novembre 2026 (in Campania lo stesso, in Puglia e Veneto fino al 27 novembre). Il campus si tiene tra novembre 2026 e aprile 2027; l'elenco delle borse esce entro il 31 maggio 2027. La borsa arriva in due parti da 2.500 €: la seconda se a fine settembre 2028 hai almeno metà dei crediti del primo anno.",
+      "nota_scadenza": "Per chi è in quinta quest'anno le candidature sono chiuse: in Lombardia scadevano il 20 novembre 2026, dopo due proroghe (in Campania lo stesso giorno, in Puglia e Veneto il 27 novembre). Le tre edizioni uscite finora sono partite tutte in autunno: a settembre 2024, a ottobre 2025 e a fine settembre 2026. La prossima edizione non è ancora annunciata. Se vinci, la borsa arriva in due parti da 2.500 €: la seconda se a fine settembre del primo anno di università hai almeno metà dei crediti.",
       "fonte_ufficiale": "https://www.union-borsedistudio.it/it/",
-      "ultimo_controllo": "2026-11-09",
+      "ultimo_controllo": "2026-12-07",
       "porte": [
         "un titolo",
         "provare prima"
@@ -741,9 +741,9 @@
         "dati e IA",
         "digitale per le aziende"
       ],
-      "stato_etichetta": "Prorogato fino al 20 novembre 2026",
-      "prossima_finestra": "20 novembre 2026",
-      "cosa_fai_adesso": "Se sei in quinta, chiedi subito l'ISEE in famiglia o a un CAF, recupera le pagelle di terza e quarta e scrivi la tua lettera: c'è tempo fino al 20 novembre. Chiedi a un docente se ti scrive due righe di presentazione. Se sei in quarta, segnatelo per il prossimo anno: le ultime edizioni sono partite in autunno, tra fine settembre e ottobre.",
+      "stato_etichetta": "Chiuso per quest'anno: di solito riapre tra fine settembre e ottobre",
+      "prossima_finestra": "Tra fine settembre e ottobre 2027, per chi oggi è in quarta (stima dalle tre edizioni passate)",
+      "cosa_fai_adesso": "Se sei in quarta, questa è un'occasione per il prossimo anno. Adesso conta la pagella: per candidarti serve almeno 6,5 di media alla fine della quarta. In estate chiedi in famiglia di fare l'ISEE dell'anno nuovo, a casa o a un CAF, e da settembre tieni d'occhio il sito: le edizioni passate sono uscite tra fine settembre e ottobre. Intanto puoi pensare a cosa scriveresti nella lettera su perché vuoi andare all'università. Se sei in quinta, per quest'anno le candidature sono chiuse.",
       "costi_nascosti": "Il premio di 500 € è lordo: ti arrivano 375 €. Parte delle lezioni è in presenza a Milano: conta i viaggi. La borsa arriva solo su un conto intestato a te, e devi prima superare la maturità ed entrare all'università."
     }
   ],
