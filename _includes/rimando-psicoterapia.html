@@ -1,0 +1,17 @@
+{%- comment -%}
+    Rimando dalle schede della collana alla pagina Psicoterapia (08/12/2026, piano «Clinica privata»).
+    Compare sulle schede che non hanno già il rimando a un percorso (_data/rimandi_percorsi.yml),
+    così ogni scheda ha al massimo un riquadro. Link interno al sito: niente prezzi, moduli, «prenota».
+    Per toglierlo basta cancellare la riga di include in _layouts/scheda.html.
+{%- endcomment -%}
+{%- assign _ha_percorso = false -%}
+{%- for voce in site.data.rimandi_percorsi -%}
+{%- if voce[1].schede contains page.slug -%}{%- assign _ha_percorso = true -%}{%- endif -%}
+{%- endfor -%}
+{%- unless _ha_percorso %}
+    <aside class="scheda-percorso" aria-label="Uno spazio anche per te">
+        <span class="etichetta">Uno spazio anche per te</span>
+        <p>Fare il genitore in un periodo difficile consuma energie che nessuno vede, e a volte la domanda più utile non riguarda lui o lei, ma te: se senti che ti farebbe bene uno spazio tuo, lavoro online con gli adulti, e quello spazio può essere anche per te.</p>
+        <a href="/psicoterapia/">Psicoterapia online per adulti →</a>
+    </aside>
+{%- endunless -%}

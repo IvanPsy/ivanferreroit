@@ -50,17 +50,84 @@ layout: sito
             font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 0.78rem;
             line-height: 1.6; color: var(--text-secondary, #8b949e); margin: 1.5rem 0 0;
         }
+        .pt-domande { margin: 1.25rem 0 0; }
+        .pt-domande details {
+            border: 1px solid var(--border-color, #30363d); border-radius: 12px;
+            background: var(--bg-card, #1a222d); margin: 0 0 0.75rem; padding: 0;
+        }
+        .pt-domande summary {
+            cursor: pointer; list-style: none; padding: 1.05rem 3rem 1.05rem 1.3rem; position: relative;
+            font-size: 1.05rem; font-weight: 600; line-height: 1.4; color: var(--text-primary, #e6edf3);
+        }
+        .pt-domande summary::-webkit-details-marker { display: none; }
+        .pt-domande summary::after {
+            content: "+"; position: absolute; right: 1.2rem; top: 50%; transform: translateY(-50%);
+            font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 1.3rem; font-weight: 400;
+            color: var(--accent-cyan, #00d9ff);
+        }
+        .pt-domande details[open] summary::after { content: "\2212"; }
+        .pt-domande summary:focus-visible { outline: 2px solid var(--accent-cyan, #00d9ff); outline-offset: 2px; border-radius: 12px; }
+        .pt-domande details p { font-size: 0.98rem; line-height: 1.7; margin: 0; padding: 0 1.3rem 1.2rem; }
         @media (max-width: 700px) {
             .pt-page { padding: 6rem 1rem 3rem; }
             .pt-temi, .pt-porte { grid-template-columns: 1fr; }
         }
     </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "E se non so che cosa dire?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "È la preoccupazione più diffusa, e di solito si scioglie nei primi minuti, perché non devi arrivare con un discorso preparato: le domande per cominciare le faccio io, e anche il silenzio, quando capita, in terapia è una parte del lavoro e non un vuoto da riempire in fretta."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "È diverso incontrarsi online invece che dal vivo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "È diverso, sì, e per molte persone questa differenza diventa una comodità: sei in un posto tuo, non perdi tempo negli spostamenti e puoi continuare anche se cambi città o viaggi per lavoro. Lavoro online dal 2019 e ho imparato che attraverso lo schermo passa molto più di quanto ci si aspetti, il tono della voce, il respiro, il modo in cui ti siedi, a patto di prendersi il tempo per accorgersene."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quanto dura un percorso?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Dipende da che cosa cerchi, e lo scopriamo insieme: c'è chi lavora per qualche mese su una questione precisa e chi sceglie un tempo più lungo per conoscersi a fondo. Ne parliamo fin dall'inizio e ci torniamo sopra lungo la strada, così che tu sappia sempre a che punto siamo e possa decidere se proseguire, fare una pausa o fermarti."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quello che dico resta tra noi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sono tenuto al segreto professionale, e quello che porti in seduta resta tra noi, nei limiti che la legge prevede e che ti spiego al primo incontro, prima di cominciare, quando leggiamo insieme il consenso informato."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Posso scriverti anche se ho ancora dei dubbi sul cominciare?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Certo, e sono molte le persone che cominciano proprio così, con una mail di due righe e più dubbi che certezze. Scrivermi non ti impegna a niente, e se dopo averci pensato decidi che non è il momento, va bene così."
+      }
+    }
+  ]
+}
+    </script>
 <!-- fine-testa -->
 <main class="pt-page">
     <p class="pt-kicker">Psicoterapia</p>
     <h1>Psicoterapia online <span class="text-cyan">per adulti</span></h1>
 
-    <p class="pt-lead">Sono Ivan Ferrero, psicologo-psicoterapeuta, iscritto all'Albo degli Psicologi della Lombardia, sezione A, n. 16571 dal 2006, con specializzazione in psicoterapia a indirizzo Analisi Bioenergetica, e seguo percorsi individuali online con persone adulte.</p>
+    <p class="pt-lead">Forse è da un po' che ci pensi, e ogni volta hai rimandato, perché non era il momento, perché in fondo te la sei sempre cavata, perché non sapresti nemmeno da che parte cominciare a raccontare; poi arriva una sera qualunque in cui ti accorgi che la voglia di parlarne con qualcuno è diventata più grande della fatica di cercarlo, e ti ritrovi a leggere una pagina come questa. Se è andata più o meno così, sappi che fermarti a leggere è già un modo di prenderti sul serio, e che da qui puoi andare avanti con i tuoi tempi.</p>
+    <p>Sono Ivan Ferrero, psicologo-psicoterapeuta, iscritto all'Albo degli Psicologi della Lombardia, sezione A, n. 16571 dal 2006, con specializzazione in psicoterapia a indirizzo Analisi Bioenergetica, e seguo percorsi individuali online con persone adulte.</p>
     <p>Se sei arrivato qui, probabilmente hai già in mano il mio nome, perché qualcuno te lo ha fatto, perché hai letto una delle schede per i genitori o un articolo, oppure perché una ricerca ti ha portato su questo sito, e adesso ti stai chiedendo se sono la persona giusta per quello che stai attraversando; questa pagina serve a rispondere a quella domanda, raccontandoti di cosa posso occuparmi insieme a te, come lavoro e da dove vengo, così che la scelta sia tua e non un salto nel buio.</p>
 
     <h2>Di cosa possiamo occuparci insieme</h2>
@@ -97,9 +164,41 @@ layout: sito
         </section>
     </div>
 
+    <h2>Se non ti ritrovi in nessuna di queste voci</h2>
+    <p>Può darsi che tu abbia letto l'elenco qui sopra senza riconoscerti in nessuna voce, oppure riconoscendoti un po' in tutte, ed è del tutto naturale, perché la vita non arriva divisa per capitoli: c'è chi mi scrive dopo una separazione, un lutto, un cambio di lavoro o un trasloco che ha spostato più cose del previsto, chi sente da mesi una stanchezza che il riposo non scioglie, e chi non ha un problema preciso da nominare ma la sensazione di vivere un po' di lato rispetto alla propria vita, e vorrebbe capire che cosa chiede quella sensazione.</p>
+    <p>Per cominciare non servono una diagnosi né le parole giuste: basta quello che c'è, detto come ti viene, e a dargli una forma ci pensiamo insieme, un incontro alla volta.</p>
+
     <h2>Come lavoro: il corpo, anche attraverso lo schermo</h2>
     <p>L'Analisi Bioenergetica è un indirizzo di psicoterapia che tiene insieme la parola e il corpo, perché quello che viviamo non passa solo dai pensieri ma dal respiro, dalla postura, dalle tensioni che ci portiamo addosso senza accorgercene; e questo vale anche online, dove in seduta ti chiederò spesso non soltanto cosa pensi, ma dove lo senti, e dove impareremo a usare il respiro e il corpo come strumenti, non solo come argomenti. Non è una tecnica in più da imparare, è un modo di stare in terapia che molte persone trovano più concreto, perché i cambiamenti si sentono prima ancora di saperli spiegare.</p>
     <p>Le sedute sono online, in videochiamata, con una cadenza che decidiamo insieme all'inizio e che si adatta al percorso; la durata non è fissata a priori, e ne parliamo apertamente lungo la strada, perché il percorso è tuo e deve avere senso per te.</p>
+
+    <h2>In pratica</h2>
+    <p>Per le sedute ti basta un posto in cui puoi parlare liberamente, che sia casa tua o una stanza in cui per un'ora nessuno entra, e ogni incontro dura cinquanta minuti; ricevo nel pomeriggio e la sera, così che la terapia trovi posto accanto al lavoro e alla famiglia senza chiederti di stravolgere le giornate.</p>
+    <p>Non ci sono pacchetti da pagare in anticipo: si procede un incontro alla volta, e dopo ogni seduta ricevi la fattura, che è una spesa sanitaria e come tale si porta in detrazione; se poi un imprevisto ti costringe a spostare un appuntamento, ti basta avvisarmi almeno ventiquattro ore prima e cerchiamo insieme un altro momento, mentre un incontro disdetto più tardi viene comunque conteggiato, ed è una regola che ci diciamo con chiarezza fin dall'inizio.</p>
+
+    <h2>Le domande che mi sento fare più spesso</h2>
+    <div class="pt-domande">
+        <details>
+            <summary>E se non so che cosa dire?</summary>
+            <p>È la preoccupazione più diffusa, e di solito si scioglie nei primi minuti, perché non devi arrivare con un discorso preparato: le domande per cominciare le faccio io, e anche il silenzio, quando capita, in terapia è una parte del lavoro e non un vuoto da riempire in fretta.</p>
+        </details>
+        <details>
+            <summary>È diverso incontrarsi online invece che dal vivo?</summary>
+            <p>È diverso, sì, e per molte persone questa differenza diventa una comodità: sei in un posto tuo, non perdi tempo negli spostamenti e puoi continuare anche se cambi città o viaggi per lavoro. Lavoro online dal 2019 e ho imparato che attraverso lo schermo passa molto più di quanto ci si aspetti, il tono della voce, il respiro, il modo in cui ti siedi, a patto di prendersi il tempo per accorgersene.</p>
+        </details>
+        <details>
+            <summary>Quanto dura un percorso?</summary>
+            <p>Dipende da che cosa cerchi, e lo scopriamo insieme: c'è chi lavora per qualche mese su una questione precisa e chi sceglie un tempo più lungo per conoscersi a fondo. Ne parliamo fin dall'inizio e ci torniamo sopra lungo la strada, così che tu sappia sempre a che punto siamo e possa decidere se proseguire, fare una pausa o fermarti.</p>
+        </details>
+        <details>
+            <summary>Quello che dico resta tra noi?</summary>
+            <p>Sono tenuto al segreto professionale, e quello che porti in seduta resta tra noi, nei limiti che la legge prevede e che ti spiego al primo incontro, prima di cominciare, quando leggiamo insieme il consenso informato.</p>
+        </details>
+        <details>
+            <summary>Posso scriverti anche se ho ancora dei dubbi sul cominciare?</summary>
+            <p>Certo, e sono molte le persone che cominciano proprio così, con una mail di due righe e più dubbi che certezze. Scrivermi non ti impegna a niente, e se dopo averci pensato decidi che non è il momento, va bene così.</p>
+        </details>
+    </div>
 
     <h2>Due porte specifiche</h2>
     <p>Su due situazioni ho costruito qualcosa di più di una pagina: un servizio con i suoi materiali, i suoi strumenti e una sua casa sul web. Se ti riconosci in una delle due, il posto giusto da cui partire è quello.</p>
