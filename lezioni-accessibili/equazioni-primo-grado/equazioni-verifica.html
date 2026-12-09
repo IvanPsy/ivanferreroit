@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Equazioni di primo grado: ripasso, allenamento e verifica</title>
+<link rel="canonical" href="https://ivanferrero.it/lezioni-accessibili/equazioni-primo-grado/equazioni-verifica.html">
+<meta name="description" content="Equazioni di primo grado passo per passo: ripasso in sette carte con la bilancia e le tre mosse sempre uguali, allenamento guidato in classe e a casa, verifica accessibile da 25 punti che produce il PDF da consegnare al docente.">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{
+  --bg:#EEF2F6; --card:#FFFFFF; --ink:#1B2430; --soft:#4A5565; --line:#C5CED9;
+  --primary:#1F4FA8; --primary-ink:#FFFFFF; --sel-bg:#E3ECFF;
+  --vx:#1F4FA8; --vx-bg:#E3ECFF;
+  --vn:#8A5A00; --vn-bg:#FFF1D6;
+  --casa:#0B6E80; --casa-bg:#DDF2F5;
+  --ok:#1D6B33; --ok-bg:#E1F3E5;
+  --retry:#4A5565; --retry-bg:#EEF0F3;
+  --paper:#FFFDF7; --paper-line:#D9D2C3;
+  --fs:20px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#161A20; --card:#1F252D; --ink:#E6E9EE; --soft:#AAB3C0; --line:#3A4452;
+  --primary:#8FB0F5; --primary-ink:#0E1522; --sel-bg:#1D2A45;
+  --vx:#9DBBFA; --vx-bg:#1D2A45; --vn:#F0C060; --vn-bg:#3A2E12;
+  --casa:#73CAD8; --casa-bg:#14303A;
+  --ok:#86D79B; --ok-bg:#15311E; --retry:#C9D0DA; --retry-bg:#2B323C;
+  --paper:#232A33; --paper-line:#46505E;}}
+:root[data-theme="dark"]{
+  --bg:#161A20; --card:#1F252D; --ink:#E6E9EE; --soft:#AAB3C0; --line:#3A4452;
+  --primary:#8FB0F5; --primary-ink:#0E1522; --sel-bg:#1D2A45;
+  --vx:#9DBBFA; --vx-bg:#1D2A45; --vn:#F0C060; --vn-bg:#3A2E12;
+  --casa:#73CAD8; --casa-bg:#14303A;
+  --ok:#86D79B; --ok-bg:#15311E; --retry:#C9D0DA; --retry-bg:#2B323C;
+  --paper:#232A33; --paper-line:#46505E;}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Atkinson Hyperlegible',Verdana,Arial,sans-serif;line-height:1.5;display:flex;flex-direction:column}
+:focus-visible{outline:4px solid var(--primary);outline-offset:3px}
+svg.i{width:1.2em;height:1.2em;vertical-align:-0.22em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+button{font:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* barra in alto */
+.top{background:var(--card);border-bottom:2px solid var(--line);padding:10px 14px 8px}
+.wrap{max-width:780px;margin:0 auto}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.tools p{margin:0;font-weight:700;font-size:.9rem}
+.tools .grp{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;list-style:none;margin:0;padding:0}
+.strip.six{grid-template-columns:repeat(6,1fr)}
+.strip li{border:2px solid var(--line);border-radius:6px;padding:6px 4px;text-align:center;font-size:.72rem;line-height:1.25;background:var(--card);min-width:0;overflow-wrap:anywhere}
+.strip li b{display:block;font-size:1rem}
+.strip li.now{border:4px solid var(--primary)}
+.strip li.done{background:var(--ok-bg);border-color:var(--ok)}
+.strip li .st{display:block;color:var(--soft)}
+.strip li.done .st{color:var(--ok);font-weight:700}
+.nowline{margin:8px 0 0;font-size:.85rem;color:var(--soft)}
+.nowline b{color:var(--ink)}
+
+/* area centrale */
+main{flex:1;overflow-y:auto}
+.stage{max-width:780px;margin:0 auto;padding:18px 14px 24px}
+.count{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:.9rem;color:var(--soft)}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots span{width:14px;height:14px;border-radius:50%;border:2px solid var(--soft)}
+.dots span.on{background:var(--primary);border-color:var(--primary)}
+.dots span.past{background:var(--soft)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:22px 22px 18px}
+.card.casa{border:3px solid var(--casa)}
+.card h2{font-size:1.45rem;line-height:1.3;margin:0 0 14px}
+.card h2:focus{outline:none}
+.card p{font-size:1.1rem;margin:0 0 .7em}
+.kicker{display:flex;align-items:center;gap:8px;font-size:.85rem!important;font-weight:700;color:var(--soft);margin:0 0 6px!important;text-transform:uppercase;letter-spacing:.04em}
+.kicker.casa{color:var(--casa)}
+.badge-casa{display:inline-flex;align-items:center;gap:6px;background:var(--casa-bg);border:2px solid var(--casa);border-radius:8px;padding:2px 10px;font-weight:700;color:var(--ink)}
+.badge-casa svg{color:var(--casa)}
+.note{border-left:5px solid var(--line);padding:6px 0 6px 14px;margin:12px 0}
+.note p{font-size:1.02rem}
+.def{border:2px dashed var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}
+.def p{font-size:1.05rem;margin:0}
+.def p + p{margin-top:.4em}
+.def b{color:var(--primary)}
+.steps{margin:6px 0 10px;padding-left:1.4em}
+.steps li{font-size:1.08rem;margin:0 0 .45em}
+.center{text-align:center}
+.big-icons{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.big-icons svg.i{width:56px;height:56px;stroke-width:1.6}
+details{margin-top:22px;border-top:2px solid var(--line);padding-top:10px;font-size:.9rem}
+details summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700}
+details p,details li{font-size:.9rem!important}
+
+/* l'equazione: x in blu con riquadro, numeri in ambra; mai solo il colore */
+.eq{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.35em;font-size:1.55rem;font-weight:700;border:3px solid var(--primary);border-radius:14px;padding:14px 10px;margin:10px 0 14px;background:var(--paper);font-variant-numeric:tabular-nums;line-height:1.3}
+.eq.ridotta{font-size:1.15rem;padding:8px 10px;margin:6px 0;border-width:2px}
+.eq .sd{display:inline-flex;align-items:center;gap:.3em;flex-wrap:wrap;justify-content:center}
+.eq .eqs{padding:0 .25em;font-size:1.15em}
+.vx{background:var(--vx-bg);color:var(--vx);border:2px solid var(--vx);border-radius:8px;padding:0 .3em;white-space:nowrap}
+.vn{background:var(--vn-bg);border:2px dashed var(--vn);border-radius:8px;padding:0 .3em;white-space:nowrap}
+.op{color:var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.95rem;margin:0 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.scale{display:block;margin:6px auto 4px;max-width:340px;width:100%;height:auto}
+.scale .beam{stroke:var(--ink)}
+.scale .pan{fill:var(--paper);stroke:var(--ink)}
+.scale text{fill:var(--ink);font-family:inherit;font-weight:700}
+.scale .bx{fill:var(--vx-bg);stroke:var(--vx)}
+.scale .bn{fill:var(--vn-bg);stroke:var(--vn)}
+.inv{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:1.05rem}
+.inv th,.inv td{border:2px solid var(--line);padding:8px 10px;text-align:left}
+.inv th{background:var(--bg)}
+.chain{list-style:none;margin:8px 0;padding:0;display:grid;gap:4px}
+.chain li{display:grid;grid-template-columns:1fr;gap:2px}
+.chain .mv{font-size:1rem;color:var(--soft);font-weight:700;display:flex;align-items:center;gap:6px;padding-left:12px;border-left:4px solid var(--primary);margin:2px 0 2px 18px}
+.three{list-style:none;counter-reset:m;padding:0;margin:8px 0;display:grid;gap:8px}
+.three li{counter-increment:m;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;border:2px solid var(--line);border-radius:10px;padding:8px 12px;font-size:1.05rem}
+.three li::before{content:counter(m);width:2rem;height:2rem;border-radius:50%;background:var(--primary);color:var(--primary-ink);display:flex;align-items:center;justify-content:center;font-weight:700}
+.three li.ck::before{content:"✓";background:var(--ok)}
+
+/* risposte */
+.situ{border:2px solid var(--line);border-radius:10px;padding:12px 16px;background:var(--bg);font-size:1.12rem}
+.q{font-weight:700}
+.consegna{font-weight:700;border-left:5px solid var(--primary);padding-left:12px}
+.vbtns{display:grid;gap:10px;margin:12px 0}
+.opt{min-height:60px;width:100%;text-align:left;border:3px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px;font-size:1.08rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:10px}
+.opt:hover{border-color:var(--primary)}
+.opt.chosen{border-color:var(--primary);background:var(--sel-bg);box-shadow:inset 0 0 0 2px var(--primary)}
+.opt.chosen::after{content:"Scelta";margin-left:auto;font-size:.8rem;background:var(--primary);color:var(--primary-ink);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt[disabled]{cursor:default}
+.opt.tried{opacity:.6;border-style:dashed}
+.opt.tried::after{content:"Già provata";margin-left:auto;font-size:.8rem;font-weight:400}
+.opt .eq{margin:0;border:0;padding:0;background:transparent;font-size:1.1rem;justify-content:flex-start}
+.fb{display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:10px 14px;font-size:1.05rem;margin:10px 0 0;font-weight:700}
+.fb.ok{background:var(--ok-bg);color:var(--ok);border:2px solid var(--ok)}
+.fb.retry{background:var(--retry-bg);color:var(--ink);border:2px solid var(--retry)}
+.fb span{color:var(--ink);font-weight:400}
+.field{margin:12px 0}
+.field label{display:block;font-weight:700;margin-bottom:4px}
+.field input,.field textarea{width:100%;font:inherit;font-size:1.1rem;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:10px;padding:10px 12px;min-height:52px}
+.field textarea{line-height:1.5;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:var(--primary);outline:none}
+.xin{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+.xin label{font-size:1.4rem;font-weight:700}
+.xin input{width:7.5em;font:inherit;font-size:1.4rem;font-weight:700;text-align:center;color:var(--ink);background:var(--card);border:3px solid var(--primary);border-radius:10px;padding:8px 10px;min-height:56px}
+.calcrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0;font-size:1.25rem;font-weight:700}
+.calcrow input{width:6.5em;font:inherit;font-size:1.25rem;font-weight:700;text-align:center;color:var(--ink);background:var(--card);border:3px solid var(--primary);border-radius:10px;padding:6px 8px;min-height:52px}
+.hint-s,.note-s{font-size:.95rem!important;color:var(--soft);margin:0 0 6px!important}
+.h3{font-size:1.1rem;margin:18px 0 8px}
+.exlist{margin:0 0 10px;padding-left:1.4em}
+.exlist li{margin:4px 0}.exlist li span{display:block;color:var(--soft);font-size:.95rem}
+.homebtns{display:grid;gap:10px;margin-top:16px}
+.revlist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.revb{width:100%;min-height:56px;border:2px dashed #B7791F;border-radius:10px;background:var(--card);cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;padding:8px 10px;text-align:left;font-weight:700;gap:2px}
+.revb em{font-style:normal;font-weight:400;font-size:.85rem;color:var(--soft)}
+.revb.yes{border:2px solid var(--ok)}
+.revb.yes svg{color:var(--ok)}
+.bb{min-height:48px;min-width:48px;border-radius:10px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:700;font-size:.95rem;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:4px 14px}
+.bb:hover{border-color:var(--primary)}
+.bb.go{background:var(--primary);color:var(--primary-ink);border-color:var(--primary)}
+.row-b{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pgrid{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.pgrid button{width:100%;min-height:64px;border:2px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-weight:700;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 10px;text-align:left}
+.pgrid button em{font-style:normal;font-weight:400;font-size:.85rem;color:var(--soft)}
+.pgrid button.yes{border-color:var(--ok);background:var(--ok-bg)}
+.memo{border:3px solid var(--primary);border-radius:12px;padding:10px 14px;margin:12px 0;background:var(--sel-bg)}
+.memo h3{margin:0 0 6px;font-size:1.05rem}
+
+/* barra in basso */
+.bottom{background:var(--card);border-top:2px solid var(--line);padding:10px 14px}
+.bottom .wrap{display:grid;grid-template-columns:1fr auto 1.4fr;gap:10px;align-items:center}
+.nav{min-height:64px;font-size:1.12rem;font-weight:700;border-radius:12px;border:3px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 14px}
+.nav.primary{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+.nav[disabled]{opacity:.4;cursor:not-allowed}
+.small{min-height:48px;min-width:48px;font-size:.9rem;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:6px 10px;display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.tools .grp .vbtn{border-color:var(--primary)}
+.why{grid-column:1/-1;margin:0;text-align:center;font-size:.85rem;color:var(--soft);min-height:1.2em}
+body.nonav .bottom{display:none}
+
+@media (max-width:420px){.tools p{display:none}.tools{justify-content:flex-end}}
+@media (max-width:520px){.strip li{padding:6px 2px}.strip li .st{display:none}.strip.six li .nm{display:none}.strip li.done b::after{content:" ✓"}
+.bottom .wrap{grid-template-columns:1fr 1fr}.bottom #next{grid-column:1/-1;grid-row:1}.nav{font-size:1rem}
+.card{padding:16px 14px 14px}.card h2{font-size:1.3rem}.eq{font-size:1.3rem}}
+@media (prefers-reduced-motion:no-preference){.card{animation:in .18s ease-out}@keyframes in{from{opacity:.4}to{opacity:1}}}
+</style>
+</head>
+<body>
+<!-- integrazione sito: barra minima con il menu del sito su richiesta -->
+<div id="site-menu" data-lezioni-menu="minimal" data-back="/lezioni-accessibili/equazioni-primo-grado/"></div>
+<header class="top"><div class="wrap">
+  <div class="tools"><p>Equazioni di primo grado</p>
+    <div class="grp" role="group" aria-label="Strumenti">
+      <button type="button" class="small" id="fs-down" aria-label="Testo più piccolo">A-</button>
+      <button type="button" class="small" id="fs-up" aria-label="Testo più grande">A+</button>
+      <button type="button" class="small" id="home-b"></button>
+      <button type="button" class="small vbtn" id="ver-b"></button>
+    </div></div>
+  <ol class="strip" id="strip" aria-label="Le parti della lezione"></ol>
+  <p class="nowline" id="nowline" role="status"></p>
+</div></header>
+
+<main id="main"><div class="stage" id="stage"></div></main>
+
+<footer class="bottom"><div class="wrap">
+  <button type="button" class="nav" id="back"></button>
+  <button type="button" class="nav" id="listen" aria-label="Ascolta questa pagina"></button>
+  <button type="button" class="nav primary" id="next"></button>
+  <p class="why" id="why" aria-live="polite"></p>
+</div></footer>
+<p class="sr" id="announce" aria-live="assertive"></p>
+
+<script>
+(function(){
+/* ---------- icone ---------- */
+var P={
+ pencil:'<path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/>',
+ scale:'<path d="M12 3v18M5 21h14M4 7h16"/><path d="M4 7l-3 7h6zM20 7l-3 7h6z"/>',
+ rule:'<path d="M12 2l3 6 6 1-4.5 4.5L18 20l-6-3-6 3 1.5-6.5L3 9l6-1z"/>',
+ one:'<path d="M10 7l3-2v14"/>',
+ two:'<path d="M8 8a4 4 0 0 1 8 0c0 3-8 6-8 11h8"/>',
+ swap:'<path d="M4 8h14l-4-4M20 16H6l4 4"/>',
+ check:'<path d="M4 12l5 5L20 6"/>',
+ cross:'<path d="M6 6l12 12M18 6L6 18"/>',
+ calc:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h2M12 11h2M16 11v6M8 15h2M12 15h2M8 19h2M12 19h2"/>',
+ house:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
+ school:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+ arrow:'<path d="M4 12h15"/><path d="M13 6l6 6-6 6"/>',
+ back:'<path d="M20 12H5"/><path d="M11 6l-6 6 6 6"/>',
+ retry:'<path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 4v4h4"/>',
+ speaker:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6"/>',
+ stop:'<rect x="6" y="6" width="12" height="12" rx="1"/>',
+ home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
+ q:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7v.5M12 17h.01"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
+ print:'<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
+ words:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'
+};
+function ic(n){return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+P[n]+'</svg>'}
+function kick(t,n,c){return '<p class="kicker'+(c?' '+c:'')+'">'+ic(n||'pencil')+t+'</p>'}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var MIN='−';
+
+/* ---------- l'equazione: a·x + b = c·x + d ---------- */
+function E(a,b,c,d){return {a:a,b:b,c:c,d:d}}
+function sol(e){return (e.d-e.b)/(e.a-e.c)}
+function xTerm(k){return k===1?'x':k+'x'}
+function sideParts(k,n){ /* [{t:'x'|'n'|'op', s}] */
+  var r=[];
+  if(k)r.push({t:'x',s:xTerm(k)});
+  if(n||!k){ if(r.length){r.push({t:'op',s:n<0?MIN:'+'});r.push({t:'n',s:String(Math.abs(n))})} else r.push({t:'n',s:(n<0?MIN:'')+Math.abs(n)}) }
+  return r}
+function partsHTML(p){return p.map(function(q){return q.t==='x'?'<span class="vx">'+q.s+'</span>':(q.t==='n'?'<span class="vn">'+q.s+'</span>':'<span class="op">'+q.s+'</span>')}).join('')}
+function eqSpeak(e){
+  function sp(k,n){var r=[];if(k)r.push(k===1?'x':k+' x');if(n||!k){if(r.length)r.push((n<0?'meno ':'più ')+Math.abs(n));else r.push((n<0?'meno ':'')+Math.abs(n))}return r.join(' ')}
+  return sp(e.a,e.b)+' uguale '+sp(e.c,e.d)}
+function eqText(e){function t(k,n){return sideParts(k,n).map(function(q){return q.s}).join(' ')}return (t(e.a,e.b)+' = '+t(e.c,e.d)).replace(/−/g,'-')}
+function eqHTML(e,cls,tag){tag=tag||'p';return '<'+tag+' class="eq'+(cls?' '+cls:'')+'" role="img" aria-label="'+eqSpeak(e)+'"><span class="sd" aria-hidden="true">'+partsHTML(sideParts(e.a,e.b))+'</span><span class="eqs" aria-hidden="true">=</span><span class="sd" aria-hidden="true">'+partsHTML(sideParts(e.c,e.d))+'</span></'+tag+'>'}
+
+/* le mosse, sempre nello stesso ordine: 1 le x a sinistra, 2 i numeri a destra, 3 dividi */
+function steps(e){
+  var out=[], cur=E(e.a,e.b,e.c,e.d), k=0;
+  function rot(opts,i){var s=(cur.a+cur.c+Math.abs(cur.b)+cur.d+i)%3;return opts.slice(s).concat(opts.slice(0,s))}
+  if(cur.c>0){var c=cur.c,cx=xTerm(c);
+    out.push({kind:'x',goal:'Ci sono x da tutte e due le parti. Le voglio tutte a sinistra. Che cosa faccio con '+cx+' a destra?',
+     opts:rot([{id:'ok',t:'Tolgo '+cx+' da tutte e due le parti'},{id:'w1',t:'Aggiungo '+cx+' a tutte e due le parti',why:'Aggiungere fa crescere le x a destra: non spariscono. Serve la mossa al contrario.'},{id:'w2',t:'Tolgo '+cx+' solo a destra',why:'Regola d’oro: quello che fai a destra lo fai anche a sinistra.'}],k++),
+     calc:{q:'A sinistra: '+cur.a+'x '+MIN+' '+c+'x = ',suf:'x',a:cur.a-c,help:'Conta le x: '+cur.a+' '+MIN+' '+c+'.'},
+     move:'Tolgo '+cx+' da tutte e due le parti'});
+    cur=E(cur.a-c,cur.b,0,cur.d)}
+  if(cur.b!==0){var b=cur.b,m=Math.abs(b);
+    if(b>0)out.push({kind:'n',goal:'Voglio la x da sola. A sinistra c’è + '+m+'. Che cosa faccio?',
+      opts:rot([{id:'ok',t:'Tolgo '+m+' da tutte e due le parti'},{id:'w1',t:'Aggiungo '+m+' a tutte e due le parti',why:'Aggiungere fa crescere il numero: il + '+m+' non sparisce. Serve la mossa al contrario: togliere.'},{id:'w2',t:'Tolgo '+m+' solo a sinistra',why:'Regola d’oro: quello che fai a sinistra lo fai anche a destra.'}],k++),
+      calc:{q:'A destra: '+cur.d+' '+MIN+' '+m+' = ',a:cur.d-m,help:'Usa la calcolatrice: '+cur.d+' '+MIN+' '+m+'.'},
+      move:'Tolgo '+m+' da tutte e due le parti'});
+    else out.push({kind:'n',goal:'Voglio la x da sola. A sinistra c’è '+MIN+' '+m+'. Che cosa faccio?',
+      opts:rot([{id:'ok',t:'Aggiungo '+m+' a tutte e due le parti'},{id:'w1',t:'Tolgo '+m+' da tutte e due le parti',why:'Togliere ancora fa diventare il '+MIN+' '+m+' più grande: non sparisce. Serve la mossa al contrario: aggiungere.'},{id:'w2',t:'Aggiungo '+m+' solo a sinistra',why:'Regola d’oro: quello che fai a sinistra lo fai anche a destra.'}],k++),
+      calc:{q:'A destra: '+cur.d+' + '+m+' = ',a:cur.d+m,help:'Usa la calcolatrice: '+cur.d+' + '+m+'.'},
+      move:'Aggiungo '+m+' a tutte e due le parti'});
+    cur=E(cur.a,0,0,cur.d-b)}
+  if(cur.a!==1){var a=cur.a;
+    out.push({kind:'d',goal:'A sinistra c’è '+a+'x: vuol dire '+a+' per x. Voglio la x da sola. Che cosa faccio?',
+      opts:rot([{id:'ok',t:'Divido per '+a+' tutte e due le parti'},{id:'w1',t:'Tolgo '+a+' da tutte e due le parti',why:'Il '+a+' è attaccato alla x: vuol dire «'+a+' per x». Il contrario di «per» è «diviso».'},{id:'w2',t:'Moltiplico per '+a+' tutte e due le parti',why:'Moltiplicare fa diventare la x ancora più grande. Il contrario di «per» è «diviso».'}],k++),
+      calc:{q:'A destra: '+cur.d+' : '+a+' = ',a:cur.d/a,help:'Usa la calcolatrice: '+cur.d+' diviso '+a+'.'},
+      move:'Divido per '+a+' tutte e due le parti'});
+    cur=E(1,0,0,cur.d/a)}
+  /* le equazioni intermedie */
+  var e2=E(e.a,e.b,e.c,e.d);
+  out.forEach(function(s){
+    if(s.kind==='x')e2=E(e2.a-e2.c,e2.b,0,e2.d);
+    else if(s.kind==='n')e2=E(e2.a,0,0,e2.d-e2.b);
+    else e2=E(1,0,0,e2.d/e2.a);
+    s.after=E(e2.a,e2.b,e2.c,e2.d)});
+  return out}
+function checkText(e,v){
+  function side(k,n){var p=k?(k===1?String(v):k+' · '+v):'', val=k*v+n;
+    if(!k)return {s:String(n),v:n};
+    if(n===0)return {s:p+(k===1?'':' = '+val),v:val};
+    return {s:p+' '+(n<0?MIN:'+')+' '+Math.abs(n)+' = '+(k===1?'':(k*v)+' '+(n<0?MIN:'+')+' '+Math.abs(n)+' = ')+val,v:val}}
+  var L=side(e.a,e.b),R=side(e.c,e.d);return {L:L,R:R,ok:L.v===R.v}}
+function parseNum(s){s=String(s==null?'':s).replace(/\s/g,'').replace(/^x=/i,'').replace(',','.').replace(/−/g,'-');if(s==='')return null;var n=Number(s);return isFinite(n)?n:NaN}
+
+/* ---------- le equazioni ---------- */
+var PRAC={
+ classe:{name:'Allenamento in classe',eqs:[E(1,12,0,30),E(4,0,0,36),E(1,-7,0,15),E(3,6,0,27),E(5,-5,0,45),E(4,5,2,25)]},
+ casa:{name:'A casa',eqs:[E(1,35,0,60),E(6,0,0,42),E(1,-14,0,26),E(2,9,0,31),E(3,-12,0,48),E(5,8,3,28)]}
+};
+
+/* ---------- ripasso: 7 carte ---------- */
+function scaleSVG(){
+  return '<svg class="scale" viewBox="0 0 340 170" role="img" aria-label="Una bilancia in equilibrio. Sul piatto di sinistra: una scatola x e tre pesi da 1. Sul piatto di destra: cinque pesi da 1.">'+
+  '<path class="beam" d="M170 30v120M110 160h120M40 50h260" stroke-width="5" fill="none"/>'+
+  '<path class="beam" d="M40 50l-30 55M40 50l30 55M300 50l-30 55M300 50l30 55" stroke-width="2" fill="none"/>'+
+  '<path class="pan" d="M5 105h70a35 12 0 0 1-70 0z" stroke-width="2"/><path class="pan" d="M265 105h70a35 12 0 0 1-70 0z" stroke-width="2"/>'+
+  '<rect class="bx" x="8" y="74" width="28" height="28" rx="4" stroke-width="2"/><text x="22" y="94" text-anchor="middle" font-size="18">x</text>'+
+  '<g class="bn" stroke-width="2"><rect x="40" y="88" width="14" height="14" rx="2"/><rect x="56" y="88" width="14" height="14" rx="2"/><rect x="48" y="72" width="14" height="14" rx="2"/>'+
+  '<rect x="268" y="88" width="14" height="14" rx="2"/><rect x="284" y="88" width="14" height="14" rx="2"/><rect x="300" y="88" width="14" height="14" rx="2"/><rect x="316" y="88" width="14" height="14" rx="2"/><rect x="292" y="72" width="14" height="14" rx="2"/></g>'+
+  '<circle cx="170" cy="30" r="6" fill="var(--ink)"/></svg>'}
+var LEG='<p class="legend"><span><span class="vx">x</span> il numero che cerco</span><span><span class="vn">7</span> un numero che conosco</span></p>';
+function chainHTML(e,withX){var h='<ol class="chain"><li>'+eqHTML(e,'ridotta')+'</li>';
+  steps(e).forEach(function(s){h+='<li><span class="mv">'+ic('arrow')+s.move+'</span>'+eqHTML(s.after,'ridotta')+'</li>'});return h+'</ol>'}
+var R=[
+ {name:'Che cos’è',icon:'scale',html:function(){return kick('Ripasso · carta 1 di 7','scale')+'<h2>Un’equazione è una bilancia in equilibrio.</h2>'+
+  '<p>Il segno <b>=</b> vuol dire: a sinistra e a destra c’è lo stesso peso.</p>'+scaleSVG()+
+  '<p>La <b>x</b> è una scatola chiusa. Dentro c’è un numero. Non lo conosciamo ancora.</p>'+LEG+eqHTML(E(1,3,0,5))+
+  '<p><b>Risolvere</b> l’equazione vuol dire <b>trovare il numero dentro la scatola</b>.</p><div class="def"><p>Qui x vale <b>2</b>, perché 2 + 3 = 5. La bilancia resta in equilibrio.</p></div>'}},
+ {name:'La regola d’oro',icon:'rule',html:function(){return kick('Ripasso · carta 2 di 7','rule')+'<h2>La regola d’oro.</h2>'+
+  '<div class="def"><p><b>Quello che fai a sinistra, lo fai anche a destra.</b></p><p>Così la bilancia resta in equilibrio.</p></div>'+
+  '<p>Per lasciare la x da sola uso la <b>mossa al contrario</b>:</p>'+
+  '<table class="inv"><caption class="sr">Le mosse al contrario</caption><thead><tr><th scope="col">Se vicino alla x vedo…</th><th scope="col">… faccio la mossa al contrario</th></tr></thead><tbody>'+
+  '<tr><td>+ 20 (più)</td><td>tolgo 20</td></tr><tr><td>'+MIN+' 18 (meno)</td><td>aggiungo 18</td></tr><tr><td>3x (3 per x)</td><td>divido per 3</td></tr></tbody></table>'+
+  '<div class="def"><p><b>3x</b> vuol dire <b>3 per x</b>, cioè x + x + x. Il 3 è attaccato alla x.</p></div>'}},
+ {name:'Un passo: + e −',icon:'one',html:function(){return kick('Ripasso · carta 3 di 7','one')+'<h2>Un passo: quando c’è + o '+MIN+'.</h2>'+
+  '<p class="q">Esempio 1</p>'+chainHTML(E(1,20,0,50))+'<p>Ho tolto 20 da tutte e due le parti. A destra: 50 '+MIN+' 20 = 30. <b>x = 30</b>.</p>'+
+  '<p class="q">Esempio 2</p>'+chainHTML(E(1,-18,0,32))+'<p>C’era '+MIN+' 18: la mossa al contrario è aggiungere 18. A destra: 32 + 18 = 50. <b>x = 50</b>.</p>'}},
+ {name:'Un passo: 3x',icon:'one',html:function(){return kick('Ripasso · carta 4 di 7','one')+'<h2>Un passo: quando il numero è attaccato alla x.</h2>'+
+  chainHTML(E(3,0,0,45))+'<p>3x vuol dire 3 per x. La mossa al contrario di «per» è «diviso». Divido per 3 tutte e due le parti.</p>'+
+  '<p>A destra: 45 : 3 = 15. <b>x = 15</b>.</p><div class="note"><p>'+ic('calc')+' Puoi usare la calcolatrice per fare i calcoli.</p></div>'}},
+ {name:'Due passi',icon:'two',html:function(){return kick('Ripasso · carta 5 di 7','two')+'<h2>Due passi: prima il numero da solo, poi il numero attaccato.</h2>'+
+  chainHTML(E(2,15,0,55))+'<ol class="steps"><li><b>Prima</b> tolgo il numero da solo: '+MIN+' 15 da tutte e due le parti. 55 '+MIN+' 15 = 40.</li><li><b>Poi</b> divido per il numero attaccato alla x: 40 : 2 = 20.</li></ol><p><b>x = 20</b>.</p>'+
+  '<p class="q">Un altro esempio, con il '+MIN+'</p>'+chainHTML(E(5,-20,0,70))+'<p>Prima aggiungo 20: 70 + 20 = 90. Poi divido per 5: 90 : 5 = 18. <b>x = 18</b>.</p>'}},
+ {name:'x da due parti',icon:'swap',html:function(){return kick('Ripasso · carta 6 di 7','swap')+'<h2>Quando ci sono x da tutte e due le parti.</h2>'+
+  '<p>Le mosse sono 3, sempre in questo ordine:</p><ol class="three"><li><span><b>Le x a sinistra.</b> Tolgo la x di destra da tutte e due le parti.</span></li><li><span><b>I numeri a destra.</b> Tolgo o aggiungo il numero da solo.</span></li><li><span><b>Divido</b> per il numero attaccato alla x, se c’è.</span></li></ol>'+
+  chainHTML(E(3,15,2,35))+'<p>3x '+MIN+' 2x = 1x, cioè x. Poi 35 '+MIN+' 15 = 20. Qui non serve dividere. <b>x = 20</b>.</p>'+
+  '<p class="q">Un esempio con tutte e 3 le mosse</p>'+chainHTML(E(5,-10,3,30))+'<p><b>x = 20</b>.</p>'}},
+ {name:'Controllo e problemi',icon:'check',html:function(){var c=checkText(E(2,15,0,55),20);return kick('Ripasso · carta 7 di 7','check')+'<h2>Il controllo. E i problemi.</h2>'+
+  '<p><b>Il controllo:</b> metto il numero trovato al posto della x. Se a sinistra e a destra viene lo stesso numero, è giusto.</p>'+
+  eqHTML(E(2,15,0,55),'ridotta')+'<div class="def"><p>x = 20. Sinistra: '+c.L.s+'. Destra: '+c.R.s+'.</p><p><b>55 e 55: viene uguale. x = 20 è giusto.</b> '+ic('check')+'</p></div>'+
+  '<p><b>I problemi:</b> la storia diventa un’equazione. Il numero che non conosco è la x.</p>'+
+  '<div class="situ">Ho 20 figurine. Voglio arrivare a 50. Quante ne devo ancora prendere?</div>'+
+  '<p style="margin-top:.6em">Le figurine che mi mancano sono la x. 20 più x fa 50:</p>'+eqHTML(E(1,20,0,50),'ridotta')+'<p><b>x = 30</b>: me ne mancano 30.</p>'+
+  '<div class="note"><p><b>Parole che aiutano:</b> «in tutto» diventa <b>=</b>. «Ogni», «ciascuno» diventa <b>per</b>: 4 mesi a x euro ogni mese fa 4x.</p></div>'+
+  '<details><summary>Per chi insegna</summary><p>Il ripasso usa una sola procedura, con le mosse sempre nello stesso ordine (le x a sinistra, i numeri a destra, la divisione), e la stessa codifica in tutta la lezione: la x in un riquadro blu continuo, i numeri noti in un riquadro ambra tratteggiato, quindi mai il solo colore. Le carte 3-6 usano le stesse equazioni della verifica, così lo studente ritrova esempi già visti. La metafora della bilancia regge solo con numeri positivi: per il «meno» la lezione passa alla regola della mossa al contrario.</p><p>Principi UDL 3.0 applicati: testo, figura e ascolto (1.1); simboli e convenzioni spiegati, 3x letto come «3 per x» (2.1, 2.3); una procedura sola e passaggi in colonna (3.2); calcolatrice ammessa (4.2, 5.2); allenamento con riscontro immediato e verifica senza correzione durante lo svolgimento (7.4, 8.4).</p></details>'}}
+];
+
+/* ---------- stato ---------- */
+var KEY='equazioni-primo-grado';
+function st(k,v){try{if(v===undefined)return localStorage.getItem(KEY+'-'+k);localStorage.setItem(KEY+'-'+k,v)}catch(e){return null}}
+var S={screen:'home',c:0,set:'classe',i:0,v:0};
+var PD={classe:{},casa:{}};try{PD=Object.assign(PD,JSON.parse(st('prac')||'{}')||{})}catch(e){}
+function psave(){st('prac',JSON.stringify(PD))}
+var stage=document.getElementById('stage'), nextB=document.getElementById('next'), backB=document.getElementById('back'),
+    listenB=document.getElementById('listen'), why=document.getElementById('why'), mainEl=document.getElementById('main'),
+    announce=document.getElementById('announce');
+function say(t){announce.textContent='';setTimeout(function(){announce.textContent=t},30)}
+function pDone(set){return PRAC[set].eqs.filter(function(e,i){return PD[set][i]}).length}
+
+/* ================= VERIFICA ================= */
+var VX=[
+ {name:'Un passo',short:'Un passo',intro:'Trova il valore di x. Scrivi il numero nel riquadro.',items:[
+  {id:'e1',type:'x',e:E(1,20,0,50),pts:1},{id:'e2',type:'x',e:E(3,0,0,45),pts:1},{id:'e3',type:'x',e:E(1,-18,0,32),pts:1}]},
+ {name:'Due passi',short:'Due passi',intro:'Prima scegli la prima mossa. Poi trova x.',items:[
+  {id:'e4',type:'mx',e:E(2,15,0,55),pts:2},{id:'e5',type:'mx',e:E(5,-20,0,70),pts:2},{id:'e6',type:'mx',e:E(4,10,0,50),pts:2},{id:'e9',type:'mx',e:E(2,18,0,70),pts:2}]},
+ {name:'La x da tutte e due le parti',short:'x a destra e a sinistra',intro:'Prima scegli la prima mossa. Poi trova x.',items:[
+  {id:'e7',type:'mx',e:E(3,15,2,35),pts:2},{id:'e8',type:'mx',e:E(5,-10,3,30),pts:2},{id:'e10',type:'mx',e:E(4,-20,2,50),pts:2}]},
+ {name:'Il problema',short:'Problemi',intro:'Leggi il problema. Scegli l’equazione giusta. Poi trova x.',items:[
+  {id:'p1',type:'prob',pts:2,t:'Luca colleziona figurine. Ne ha 20. Vuole arrivare a 50. Quante figurine gli mancano?',unit:'figurine',
+   opts:{a:E(1,-20,0,50),b:E(1,20,0,50),c:E(20,0,0,50)},c:'b',e:E(1,20,0,50)},
+  {id:'p2',type:'prob',pts:2,t:'Una palestra costa 10 euro di iscrizione, più la stessa cifra ogni mese. Sara va in palestra per 4 mesi e paga in tutto 50 euro. Quanto costa un mese?',unit:'euro',
+   opts:{a:E(10,4,0,50),b:E(4,-10,0,50),c:E(4,10,0,50)},c:'c',e:E(4,10,0,50)}]},
+ {name:'Con parole tue',short:'Parole tue',open:true,intro:'',items:[{id:'open',type:'open'}]}
+];
+var OPENQ=[['come','COME SI RISOLVE','Racconta come si risolve 2x + 15 = 55. Usa le parole «prima», «poi», «alla fine». Scrivi almeno 2 frasi.','Prima… Poi… Alla fine…'],
+ ['ctrl','IL CONTROLLO','Prendi un’equazione della verifica che hai risolto. Metti il tuo risultato al posto della x. Viene uguale a sinistra e a destra? Scrivi i calcoli e una frase.','Ho scelto l’equazione… Al posto della x metto… A sinistra viene… A destra viene…']];
+var VQ=[];VX.forEach(function(ex,e){ex.items.forEach(function(it,j){it.ex=e;it.j=j;if(it.e)it.st=steps(it.e);VQ.push(it)})});
+var VAUTO=VQ.reduce(function(s,it){return s+(it.pts||0)},0); /* 21 */
+var VOPEN=4, VTOT=VAUTO+VOPEN;
+var VA={}, VINFO={nome:'',cognome:'',classe:'',tent:0,consegna:null,memo:0};
+try{VA=JSON.parse(st('vans')||'{}')||{}}catch(e){VA={}}
+try{VINFO=Object.assign(VINFO,JSON.parse(st('vinfo')||'{}')||{})}catch(e){}
+function vsave(){st('vans',JSON.stringify(VA));st('vinfo',JSON.stringify(VINFO))}
+function A(id){return VA[id]||{}}
+function xOk(it){var a=A(it.id), n=parseNum(a.x);return n!==null&&!isNaN(n)&&n===sol(it.e)}
+function answered(it){var a=A(it.id);
+  if(it.type==='x')return parseNum(a.x)!==null;
+  if(it.type==='mx')return !!a.m&&parseNum(a.x)!==null;
+  if(it.type==='prob')return !!a.m&&parseNum(a.x)!==null;
+  if(it.type==='open')return !!(a.come&&a.ctrl);
+  return false}
+function exDone(e){return VX[e].items.every(answered)}
+function itemPts(it){var a=A(it.id), p=0;
+  if(it.type==='x')return xOk(it)?1:0;
+  if(it.type==='mx'){if(a.m==='ok')p++;if(xOk(it))p++;return p}
+  if(it.type==='prob'){if(a.m===it.c)p++;if(xOk(it))p++;return p}
+  return 0}
+function score(){return VQ.reduce(function(s,it){return s+itemPts(it)},0)}
+function locked(){return !!VINFO.consegna}
+function sel(b,on){b.classList.toggle('chosen',on);b.setAttribute('aria-pressed',on?'true':'false')}
+function vset(it,k,v){if(locked())return;var a=A(it.id);a[k]=v;VA[it.id]=a;vsave();stripDraw();
+  why.textContent=answered(it)?'Risposta salvata. Puoi cambiarla fino alla consegna.':'Salvato. Completa la domanda.'}
+function memoHTML(){return '<div class="memo"><h3>'+ic('list')+' Le mosse, sempre in questo ordine</h3><ol class="three"><li>Le x a sinistra: tolgo la x di destra da tutte e due le parti.</li><li>I numeri a destra: tolgo o aggiungo il numero da solo.</li><li>Divido per il numero attaccato alla x.</li><li class="ck">Controllo: metto il numero al posto della x.</li></ol><p class="note-s">Regola d’oro: quello che fai a sinistra lo fai anche a destra.</p></div>'}
+
+/* ---------- striscia in alto ---------- */
+var PH=[['Ripasso','7 carte'],['Allenamento','in classe'],['A casa','6 equazioni'],['Verifica','quando vuoi']];
+function stripDraw(){
+  var sEl=document.getElementById('strip'), nl=document.getElementById('nowline'), V=S.screen.charAt(0)==='v';
+  if(V){var hv='';VX.forEach(function(ex,e){var isNow=S.screen==='vq'&&VQ[S.v].ex===e, d=exDone(e);
+      hv+='<li class="'+(d?'done ':'')+(isNow?'now':'')+'" '+(isNow?'aria-current="step"':'')+'><b>'+(e+1)+'</b><span class="nm">'+ex.short+'</span><span class="st">'+(isNow?'adesso':(d?'fatto':'da fare'))+'</span></li>'});
+    hv+='<li class="'+(locked()?'done ':'')+(S.screen==='vreview'||S.screen==='vdone'?'now':'')+'"><b>'+ic('check')+'</b><span class="nm">Consegna</span><span class="st">'+(locked()?'fatta':'alla fine')+'</span></li>';
+    sEl.className='strip six';sEl.innerHTML=hv;sEl.setAttribute('aria-label','Gli esercizi della verifica');
+    nl.innerHTML='<b>Verifica.</b> Domande con risposta: '+VQ.filter(answered).length+' su '+VQ.length+'.';return}
+  var ph=S.screen==='card'?0:(S.screen==='pintro'||S.screen==='prac'?(S.set==='casa'?2:1):-1);
+  var dn=[false,pDone('classe')===6,pDone('casa')===6,false];
+  var h='';PH.forEach(function(p,i){var now=ph===i;
+    h+='<li class="'+(dn[i]?'done ':'')+(now?'now':'')+'" '+(now?'aria-current="step"':'')+'><b>'+(i+1)+'</b><span class="nm">'+p[0]+'</span><span class="st">'+(now?'adesso':(dn[i]?'fatto':p[1]))+'</span></li>'});
+  sEl.className='strip';sEl.innerHTML=h;sEl.setAttribute('aria-label','Le parti della lezione');
+  if(S.screen==='card')nl.innerHTML='<b>Ripasso:</b> carta '+(S.c+1)+' di '+R.length+', '+R[S.c].name+'.';
+  else if(S.screen==='prac')nl.innerHTML='<b>'+PRAC[S.set].name+':</b> equazione '+(S.i+1)+' di 6. Fatte: '+pDone(S.set)+' su 6.';
+  else nl.innerHTML='Ripasso, allenamento in classe, allenamento a casa, poi la verifica.';
+}
+function navSet(backTxt,backOn,nextTxt,nextOn,msg){
+  backB.innerHTML=ic('back')+backTxt; backB.disabled=!backOn;
+  nextB.innerHTML=nextTxt+' '+ic('arrow'); nextB.disabled=!nextOn;
+  why.textContent=msg||'';
+}
+function focusTitle(){var h=stage.querySelector('h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}
+function fullName(){return (VINFO.nome+' '+VINFO.cognome).trim()}
+
+/* ================= ALLENAMENTO ================= */
+var PS={step:0,phase:'move',hist:[],wrong:{}}; /* stato dell'equazione aperta */
+function pReset(){PS={step:0,phase:'move',hist:[],wrong:{}}}
+function pIntro(){
+  var casa=S.set==='casa', n=pDone(S.set);
+  stage.innerHTML='<article class="card'+(casa?' casa':'')+'">'+(casa?kick('A casa','house','casa'):kick('Allenamento in classe','school'))+
+   (casa?'<h2>A casa: le stesse mosse, da solo.</h2><p><span class="badge-casa">'+ic('house')+'Questa parte si fa a casa</span></p>'+
+     '<p>Sono 6 equazioni come quelle fatte in classe. Le mosse sono le stesse. Niente di nuovo.</p>'+
+     '<ol class="steps"><li>Per ogni equazione scegli la mossa, fai il calcolo, controlli il risultato.</li><li>Se sbagli, la pagina ti dice perché. Puoi riprovare quante volte vuoi.</li><li>Puoi usare la calcolatrice.</li><li>Alla fine racconta a un adulto di casa una equazione che hai risolto: prima, poi, alla fine.</li></ol>'+
+     '<div class="note"><p><b>Per l’adulto di casa:</b> non serve spiegare niente di nuovo. Basta sedersi accanto, leggere insieme la domanda e lasciare scegliere. Se vuole la carta, c’è il foglio da stampare.</p></div>'
+    :'<h2>Allenamento: 6 equazioni, una mossa alla volta.</h2><p>Qui la pagina ti aiuta. Ti dice se la mossa va bene e perché.</p>'+
+     '<ol class="steps"><li>Scegli la mossa.</li><li>Fai il calcolo, anche con la calcolatrice.</li><li>Alla fine controlli: metti il numero al posto della x.</li></ol>')+
+   '<p>Fatte: <b>'+n+' su 6</b>.</p><ul class="pgrid">'+PRAC[S.set].eqs.map(function(e,i){var d=PD[S.set][i];
+     return '<li><button type="button" class="'+(d?'yes':'')+'" data-i="'+i+'">'+(i+1)+'. '+esc(eqText(e)).replace(/-/g,MIN)+'<em>'+(d?'fatta, x = '+sol(e):'da fare')+'</em></button></li>'}).join('')+'</ul>'+
+   '<div class="homebtns"><button type="button" class="nav primary" id="p-go">'+(n===6?'Rifaccio la prima':'Comincio')+' '+ic('arrow')+'</button>'+
+   (casa?'<button type="button" class="nav" id="p-print">'+ic('print')+'Stampo il foglio da fare a casa</button>':'<button type="button" class="nav" id="p-casa">'+ic('house')+'Vado alla parte a casa</button>')+'</div></article>';
+  stage.querySelectorAll('.pgrid button').forEach(function(b){b.onclick=function(){S.i=+b.dataset.i;S.screen='prac';pReset();render()}});
+  document.getElementById('p-go').onclick=function(){var f=PRAC[S.set].eqs.findIndex(function(e,i){return !PD[S.set][i]});S.i=f<0?0:f;S.screen='prac';pReset();render()};
+  if(casa)document.getElementById('p-print').onclick=printCasa;else document.getElementById('p-casa').onclick=function(){S.set='casa';S.screen='pintro';render()};
+  focusTitle();
+}
+function pRender(){
+  var e=PRAC[S.set].eqs[S.i], ST=steps(e), casa=S.set==='casa';
+  var dots='';for(var i=0;i<6;i++)dots+='<span class="'+(i===S.i?'on':(PD[S.set][i]?'past':''))+'"></span>';
+  var h='<p class="count"><span class="dots" aria-hidden="true">'+dots+'</span>Equazione '+(S.i+1)+' di 6</p><article class="card'+(casa?' casa':'')+'" id="card">'+
+   (casa?kick('A casa · equazione '+(S.i+1)+' di 6','house','casa'):kick('Allenamento · equazione '+(S.i+1)+' di 6','school'))+
+   '<h2>Trova x.</h2>'+LEG+'<ol class="chain"><li>'+eqHTML(e)+'</li>';
+  PS.hist.forEach(function(k){var s=ST[k];h+='<li><span class="mv">'+ic('arrow')+s.move+'</span>'+eqHTML(s.after,'ridotta')+'</li>'});
+  h+='</ol><div id="pwork"></div></article>';
+  stage.innerHTML=h;
+  var w=document.getElementById('pwork');
+  if(PS.phase==='move'){
+    var s=ST[PS.step];
+    w.innerHTML='<p class="kicker">Mossa '+(PS.step+1)+' di '+ST.length+'</p><p class="q">'+s.goal+'</p><div class="vbtns">'+s.opts.map(function(o){return '<button type="button" class="opt" data-o="'+o.id+'">'+o.t+'</button>'}).join('')+'</div><div id="pfb" aria-live="polite"></div>'+
+     '<div class="row-b"><button type="button" class="bb" id="p-memo">'+ic('list')+'Promemoria delle mosse</button></div><div id="pmemo"></div>';
+    w.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){var o=s.opts.filter(function(x){return x.id===b.dataset.o})[0], fb=document.getElementById('pfb');
+      if(o.id==='ok'){PS.phase='calc';render();say('Giusto. '+o.t+'.')}
+      else{PS.wrong[PS.step]=(PS.wrong[PS.step]||0)+1;fb.innerHTML='<div class="fb retry">'+ic('retry')+'<span><b>Non ancora.</b> '+o.why+' Riprova.</span></div>';b.disabled=true;b.classList.add('tried')}}});
+    document.getElementById('p-memo').onclick=function(){var m=document.getElementById('pmemo');m.innerHTML=m.innerHTML?'':memoHTML()};
+  } else if(PS.phase==='calc'){
+    var s2=ST[PS.step];
+    w.innerHTML='<div class="fb ok">'+ic('check')+'<span><b>Giusto:</b> '+s2.move.toLowerCase()+'.</span></div><p class="q" style="margin-top:12px">Ora fai il calcolo.</p>'+
+     '<div class="calcrow"><label for="p-calc">'+s2.calc.q+'</label><input id="p-calc" inputmode="decimal" autocomplete="off">'+(s2.calc.suf?'<span>'+s2.calc.suf+'</span>':'')+'</div>'+
+     '<div class="row-b"><button type="button" class="bb go" id="p-chk">'+ic('check')+'Controllo il calcolo</button></div><div id="pfb" aria-live="polite"></div>';
+    var inp=document.getElementById('p-calc');inp.focus();
+    function go(){var n=parseNum(inp.value),fb=document.getElementById('pfb');
+      if(n===null){fb.innerHTML='<div class="fb retry">'+ic('q')+'<span>Scrivi il numero nel riquadro.</span></div>';return}
+      if(n===s2.calc.a){PS.hist.push(PS.step);PS.step++;PS.phase=PS.step<ST.length?'move':'done';if(PS.phase==='done'){PD[S.set][S.i]=1;psave()}render();say('Giusto.')}
+      else fb.innerHTML='<div class="fb retry">'+ic('retry')+'<span><b>Non ancora.</b> '+s2.calc.help+' Riprova.</span></div>'}
+    document.getElementById('p-chk').onclick=go;inp.onkeydown=function(ev){if(ev.key==='Enter')go()};
+  } else {
+    var v=sol(e), c=checkText(e,v);
+    w.innerHTML='<div class="fb ok">'+ic('check')+'<span><b>x = '+v+'.</b> Hai trovato il numero nella scatola.</span></div>'+
+     '<p class="q" style="margin-top:12px">Il controllo: metto '+v+' al posto della x.</p><div class="def"><p>Sinistra: '+c.L.s+'</p><p>Destra: '+c.R.s+'</p><p><b>'+c.L.v+' e '+c.R.v+': viene uguale.</b> '+ic('check')+'</p></div>'+
+     '<div class="row-b">'+(S.i<5?'<button type="button" class="bb go" id="p-next">Equazione successiva '+ic('arrow')+'</button>':'<button type="button" class="bb go" id="p-end">'+(casa?'Ho finito la parte a casa':'Ho finito l’allenamento')+' '+ic('arrow')+'</button>')+
+     '<button type="button" class="bb" id="p-again">'+ic('retry')+'La rifaccio</button></div>';
+    var nx=document.getElementById('p-next');if(nx)nx.onclick=function(){S.i++;pReset();render()};
+    var en=document.getElementById('p-end');if(en)en.onclick=function(){S.screen='pintro';render()};
+    document.getElementById('p-again').onclick=function(){pReset();render()};
+  }
+  navSet('Indietro',S.i>0,S.i<5?'Avanti':'Elenco',true,PS.phase==='done'?'Equazione fatta e salvata.':'Puoi passare a un’altra equazione e tornare dopo.');
+  if(PS.phase==='move'){if(PS.step===0)focusTitle();else{var f1=stage.querySelector('.opt');if(f1)f1.focus({preventScroll:true})}}
+}
+function printCasa(){
+  var w=window.open('','_blank');if(!w){why.textContent='Il browser ha bloccato la finestra. Permetti le finestre per questo sito.';return}
+  var h='<html lang="it"><head><meta charset="utf-8"><title>Equazioni, a casa</title><style>body{font-family:Verdana,Arial,sans-serif;font-size:14pt;line-height:1.5;margin:15mm}h1{font-size:20pt;margin:0}p{margin:.3em 0}.eqb{border:2px solid #000;border-radius:8px;padding:8px 12px;margin:14px 0 4px;font-size:18pt;font-weight:bold;page-break-inside:avoid}.ln{border-bottom:1px solid #777;height:12mm}.box{page-break-inside:avoid}.tip{border:2px dashed #555;padding:8px 12px;border-radius:8px}</style></head><body>'+
+   '<h1>Equazioni di primo grado: A CASA</h1><p>Nome: ______________________ Data: ____________</p>'+
+   '<div class="tip"><p><b>Le mosse, sempre in questo ordine.</b> 1. Le x a sinistra. 2. I numeri a destra. 3. Divido per il numero attaccato alla x. 4. Controllo.</p><p>Regola d’oro: quello che fai a sinistra lo fai anche a destra. Puoi usare la calcolatrice.</p></div>'+
+   PRAC.casa.eqs.map(function(e,i){return '<div class="box"><p class="eqb">'+(i+1)+'.&nbsp;&nbsp;'+esc(eqText(e))+'</p><p>Mossa 1: ________________________________ </p><div class="ln"></div><p>Mossa 2 (se serve): ____________________________</p><div class="ln"></div><p>x = ________ &nbsp;&nbsp; Controllo: sinistra ______ destra ______</p></div>'}).join('')+
+   '<p style="margin-top:14px"><b>Alla fine:</b> racconta a un adulto come hai risolto una equazione. Usa «prima», «poi», «alla fine».</p><p><b>Per l’adulto:</b> le stesse equazioni si fanno anche sulla pagina, che dice se la mossa è giusta e perché.</p><\/body><\/html>';
+  w.document.write(h);w.document.close();w.focus();w.print();
+}
+
+/* ================= VERIFICA: schermate ================= */
+function vIntro(){
+  var lk=locked();
+  stage.innerHTML='<article class="card">'+kick('Verifica','pencil')+'<h2>Verifica: equazioni di primo grado</h2>'+
+  (lk?'<div class="fb ok">'+ic('check')+'<span>Hai già consegnato questa verifica. Puoi scaricare di nuovo il PDF.</span></div><div class="homebtns"><button type="button" class="nav primary" id="v-pdf2">'+ic('arrow')+'Vado al PDF</button><button type="button" class="nav" id="v-new">'+ic('retry')+'Faccio una nuova verifica</button></div><p class="why" id="vnewmsg" aria-live="polite"></p>':
+  '<p>Scrivi nome, cognome e classe. Servono per il PDF da consegnare al prof.</p>'+
+  '<div class="field"><label for="v-nome">Nome</label><input id="v-nome" autocomplete="given-name" value="'+esc(VINFO.nome)+'"></div>'+
+  '<div class="field"><label for="v-cognome">Cognome</label><input id="v-cognome" autocomplete="family-name" value="'+esc(VINFO.cognome)+'"></div>'+
+  '<div class="field"><label for="v-classe">Classe</label><input id="v-classe" value="'+esc(VINFO.classe)+'"></div>'+
+  '<p class="note-s">I tuoi dati restano su questo dispositivo. Non vengono inviati a nessuno.</p>'+
+  '<h3 class="h3">La verifica ha 5 esercizi</h3><ol class="exlist">'+
+   '<li><b>Un passo</b><span>3 equazioni: scrivi x. 3 punti</span></li>'+
+   '<li><b>Due passi</b><span>4 equazioni: scegli la prima mossa e scrivi x. 8 punti</span></li>'+
+   '<li><b>La x da tutte e due le parti</b><span>3 equazioni: scegli la prima mossa e scrivi x. 6 punti</span></li>'+
+   '<li><b>Il problema</b><span>2 problemi: scegli l’equazione e scrivi x. 4 punti</span></li>'+
+   '<li><b>Con parole tue</b><span>racconti come si risolve e fai il controllo. 4 punti</span></li></ol>'+
+  '<p><b>Punteggio totale: '+VTOT+' punti.</b></p>'+
+  '<div class="note"><p>'+ic('clock')+' <b>Tempo:</b> circa 50 minuti. Il prof può darti più tempo, o farti fare la verifica in due momenti: le risposte restano salvate.</p><p>'+ic('calc')+' <b>Puoi usare</b> la calcolatrice, se il prof è d’accordo, e il pulsante «Promemoria delle mosse».</p><p>'+ic('speaker')+' Con «Ascolta» senti la domanda.</p><p>'+ic('check')+' Durante la verifica non vedi se la risposta è giusta. Puoi cambiare una risposta fino a quando consegni.</p></div>'+
+  '<div class="homebtns"><button type="button" class="nav primary" id="v-go">Comincio la verifica '+ic('arrow')+'</button></div><p class="why" id="vmsg" aria-live="polite"></p>')+'</article>';
+  if(lk){document.getElementById('v-pdf2').onclick=function(){S.screen='vdone';render()};
+    var nb=document.getElementById('v-new'),armed=false;nb.onclick=function(){
+      if(!armed){armed=true;nb.innerHTML=ic('retry')+'Sì, cancello e ricomincio';document.getElementById('vnewmsg').textContent='Attenzione: le risposte di prima si cancellano. Premi di nuovo per confermare.';return}
+      VA={};VINFO.consegna=null;VINFO.memo=0;vsave();S.screen='vintro';S.v=0;render()};}
+  else document.getElementById('v-go').onclick=function(){
+    VINFO.nome=document.getElementById('v-nome').value.trim();VINFO.cognome=document.getElementById('v-cognome').value.trim();VINFO.classe=document.getElementById('v-classe').value.trim();
+    var m=document.getElementById('vmsg');
+    if(!VINFO.nome){m.textContent='Scrivi il tuo nome. Poi premi di nuovo.';document.getElementById('v-nome').focus();return}
+    if(!VINFO.cognome){m.textContent='Scrivi il tuo cognome. Poi premi di nuovo.';document.getElementById('v-cognome').focus();return}
+    vsave();S.screen='vq';S.v=S.v||0;render()};
+  focusTitle();
+}
+function vQuestion(el,it){
+  var ex=VX[it.ex], a=A(it.id), lk=locked();
+  var h='<p class="kicker">'+ic('pencil')+'Esercizio '+(it.ex+1)+' di 5 · '+ex.name+'</p>';
+  if(it.type==='open'){
+    h+='<h2>Con parole tue.</h2><p class="consegna">Qui non ci sono risposte giuste da scegliere. Scrivi tu, con le tue parole.</p>'+
+     OPENQ.map(function(f,i){return '<div class="field"><label for="f-'+f[0]+'">'+(i+1)+'. '+f[1]+'</label><p class="hint-s" id="h-'+f[0]+'">'+f[2]+'</p><textarea id="f-'+f[0]+'" data-f="'+f[0]+'" rows="4" aria-describedby="h-'+f[0]+'" placeholder="'+esc(f[3])+'">'+esc(a[f[0]]||'')+'</textarea></div>'}).join('')+
+     '<p class="note-s">Puoi scrivere con la tastiera oppure dettare con il microfono della tastiera del dispositivo.</p>'+
+     '<div class="note"><p><b>Come valuta il prof (4 punti):</b> domanda 1, 2 punti se racconti le mosse nell’ordine giusto, 1 punto se ne racconti solo una. Domanda 2, 2 punti se fai il controllo e dici se viene uguale, 1 punto se lo fai solo in parte.</p></div>';
+    el.innerHTML=h;
+    el.querySelectorAll('textarea').forEach(function(t){if(lk)t.readOnly=true;t.oninput=function(){vset(it,t.dataset.f,t.value.trim())}});
+    return;
+  }
+  h+='<h2>Domanda '+(it.j+1)+' di '+ex.items.length+'.</h2><p class="consegna">'+ex.intro+'</p>';
+  if(it.type==='prob'){
+    h+='<p class="situ">'+it.t+'</p><p class="q">1. Quale equazione racconta il problema?</p><div class="vbtns">'+Object.keys(it.opts).map(function(o){return '<button type="button" class="opt" data-m="'+o+'" aria-label="'+eqSpeak(it.opts[o])+'">'+eqHTML(it.opts[o],'','span')+'</button>'}).join('')+'</div>'+
+     '<p class="q">2. Risolvi l’equazione. Quanto vale x?</p>';
+  } else {
+    h+=LEG+eqHTML(it.e);
+    if(it.type==='mx'){var s=it.st[0];h+='<p class="q">1. La prima mossa. '+s.goal+'</p><div class="vbtns">'+s.opts.map(function(o){return '<button type="button" class="opt" data-m="'+o.id+'">'+o.t+'</button>'}).join('')+'</div><p class="q">2. Risolvi. Quanto vale x?</p>'}
+  }
+  h+='<div class="xin"><label for="v-x">x =</label><input id="v-x" inputmode="decimal" autocomplete="off" value="'+esc(a.x||'')+'"></div>';
+  if(it.type!=='x')h+='<div class="field"><label for="v-pass">I miei passaggi (se vuoi)</label><p class="hint-s" id="h-pass">Puoi scrivere qui le mosse e i calcoli. Il prof li legge nel PDF.</p><textarea id="v-pass" rows="3" aria-describedby="h-pass">'+esc(a.pass||'')+'</textarea></div>';
+  h+='<div class="row-b"><button type="button" class="bb" id="v-memo" aria-expanded="false">'+ic('list')+'Promemoria delle mosse</button></div><div id="vmemo"></div>';
+  el.innerHTML=h;
+  el.querySelectorAll('[data-m]').forEach(function(b){sel(b,a.m===b.dataset.m);if(lk)b.disabled=true;b.onclick=function(){if(locked())return;vset(it,'m',b.dataset.m);el.querySelectorAll('[data-m]').forEach(function(o){sel(o,o===b)})}});
+  var xi=document.getElementById('v-x');if(lk)xi.readOnly=true;xi.oninput=function(){vset(it,'x',xi.value.trim())};
+  var pa=document.getElementById('v-pass');if(pa){if(lk)pa.readOnly=true;pa.oninput=function(){vset(it,'pass',pa.value.trim())}}
+  var mb=document.getElementById('v-memo');mb.onclick=function(){var m=document.getElementById('vmemo'),open=!m.innerHTML;m.innerHTML=open?memoHTML():'';mb.setAttribute('aria-expanded',open?'true':'false');if(open&&!lk){VINFO.memo=(VINFO.memo||0)+1;vsave()}};
+}
+function vReview(){
+  var miss=VQ.filter(function(it){return !answered(it)});
+  stage.innerHTML='<article class="card">'+kick('Verifica','pencil')+'<h2>Riepilogo prima di consegnare.</h2>'+
+   '<p>Qui vedi tutte le domande. Premi una domanda per tornare a quella domanda.</p>'+
+   VX.map(function(ex,e){return '<h3 class="h3">'+(e+1)+'. '+ex.name+'</h3><ul class="revlist">'+ex.items.map(function(it){var ok=answered(it),i=VQ.indexOf(it);
+     var lbl=it.type==='open'?'Le due risposte':(it.e&&it.type!=='prob'?esc(eqText(it.e)).replace(/-/g,MIN):'Problema '+(it.j+1));
+     return '<li><button type="button" class="revb'+(ok?' yes':'')+'" data-i="'+i+'">'+ic(ok?'check':'q')+'<span>'+lbl+'</span><em>'+(ok?'risposta data':'manca una risposta')+'</em></button></li>'}).join('')+'</ul>'}).join('')+
+   (miss.length?'<div class="fb retry">'+ic('q')+'<span>Ci sono <b>'+miss.length+'</b> domande senza risposta completa. Puoi tornare a rispondere, oppure consegnare lo stesso.</span></div>':'<div class="fb ok">'+ic('check')+'<span>Hai risposto a tutte le domande.</span></div>')+
+   '<div class="homebtns"><button type="button" class="nav primary" id="v-send">'+ic('check')+'Consegno la verifica</button><button type="button" class="nav" id="v-back">'+ic('back')+'Torno alle domande</button></div><p class="why" id="vsendmsg" aria-live="polite"></p></article>';
+  stage.querySelectorAll('.revb').forEach(function(b){b.onclick=function(){S.screen='vq';S.v=+b.dataset.i;render()}});
+  document.getElementById('v-back').onclick=function(){S.screen='vq';S.v=VQ.length-1;render()};
+  var sb=document.getElementById('v-send'),armed=false;
+  sb.onclick=function(){
+    if(!armed){armed=true;sb.innerHTML=ic('check')+'Sì, consegno';document.getElementById('vsendmsg').textContent='Dopo la consegna non puoi più cambiare le risposte. Premi di nuovo «Sì, consegno» per confermare.';return}
+    VINFO.tent=(VINFO.tent||0)+1;VINFO.consegna=new Date().toISOString();vsave();S.screen='vdone';render()};
+  focusTitle();
+}
+function vDone(){
+  var s=score();
+  stage.innerHTML='<article class="card center"><div class="big-icons" style="justify-content:center;color:var(--ok)" aria-hidden="true">'+ic('check')+'</div><h2>Verifica consegnata.</h2>'+
+   '<p>Esercizi da 1 a 4: <b>'+s+' punti su '+VAUTO+'</b>.</p><p>L’esercizio 5, con parole tue, lo valuta il prof: vale '+VOPEN+' punti.</p>'+
+   '<p>Ora scarica il PDF e consegnalo al prof, come ti ha detto (per esempio su Classroom, sul registro o per email).</p>'+
+   '<div class="homebtns"><button type="button" class="nav primary" id="v-pdf">'+ic('arrow')+'Scarico il PDF</button><button type="button" class="nav" id="v-home">'+ic('home')+'Torno all’inizio</button></div><p class="why" id="pdfmsg" aria-live="polite"></p></article>';
+  document.getElementById('v-pdf').onclick=makePDF;
+  document.getElementById('v-home').onclick=function(){S.screen='home';render()};
+  focusTitle();
+}
+
+/* ---------- PDF ---------- */
+function loadJsPDF(cb){
+  if(window.jspdf)return cb(true);
+  var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+  s.onload=function(){cb(!!window.jspdf)};s.onerror=function(){cb(false)};document.head.appendChild(s);
+}
+function fmtDate(iso){var d=iso?new Date(iso):new Date();function p(n){return (n<10?'0':'')+n}
+  return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+', ore '+p(d.getHours())+':'+p(d.getMinutes())}
+function makePDF(){
+  var msg=document.getElementById('pdfmsg');msg.textContent='Preparo il PDF…';
+  loadJsPDF(function(ok){
+    if(!ok){msg.textContent='Non riesco a creare il PDF senza internet. Si apre la finestra di stampa: scegli «Salva come PDF».';return printFallback()}
+    try{buildPDF();msg.textContent='Il PDF è stato scaricato. Lo trovi nella cartella dei download.'}
+    catch(e){msg.textContent='Qualcosa non ha funzionato. Si apre la finestra di stampa: scegli «Salva come PDF».';printFallback()}
+  });
+}
+function pt(s){return String(s==null?'':s).replace(/<br>/g,' ').replace(/<[^>]+>/g,'').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/…/g,'...').replace(/[–—−]/g,'-')}
+function moveText(it,id){if(!id)return '(nessuna risposta)';var o=it.st[0].opts.filter(function(x){return x.id===id})[0];return o?o.t:id}
+function rowsFor(it){ /* [domanda, risposta, esito, colore-ok] */
+  var a=A(it.id), r=[];
+  var xs=a.x?a.x:'(nessuna risposta)', xr=xOk(it);
+  if(it.type==='prob'){
+    r.push(['Problema: '+it.t,null]);
+    r.push(['Equazione scelta: '+(a.m?eqText(it.opts[a.m]):'(nessuna risposta)'),a.m===it.c,'Equazione corretta: '+eqText(it.opts[it.c])]);
+    r.push(['x = '+xs,xr,'Risultato corretto: x = '+sol(it.e)+' '+it.unit]);
+  } else {
+    r.push(['Equazione: '+eqText(it.e),null]);
+    if(it.type==='mx')r.push(['Prima mossa: '+moveText(it,a.m),a.m==='ok','Prima mossa corretta: '+it.st[0].move]);
+    r.push(['x = '+xs,xr,'Risultato corretto: x = '+sol(it.e)]);
+  }
+  return r}
+function buildPDF(){
+  var J=new window.jspdf.jsPDF({unit:'mm',format:'a4'}), W=210, M=18, y=M, LH=6.2;
+  var INK=[27,36,48], SOFT=[74,85,101], OK=[29,107,51], KO=[166,40,40], PRI=[31,79,168];
+  function need(h){if(y+h>297-M){J.addPage();y=M}}
+  function txt(t,size,style,color,indent){J.setFont('helvetica',style||'normal');J.setFontSize(size||11);J.setTextColor.apply(J,color||INK);
+    var lines=J.splitTextToSize(pt(t),W-2*M-(indent||0));lines.forEach(function(l){need(LH);J.text(l,M+(indent||0),y);y+=size>12?LH+1.5:LH})}
+  function rule(){need(4);J.setDrawColor(197,206,217);J.setLineWidth(.4);J.line(M,y,W-M,y);y+=5}
+  var s=score();
+  txt('Verifica: equazioni di primo grado',18,'bold',PRI); y+=1;
+  txt('Matematica. Lezioni accessibili, ivanferrero.it',10,'normal',SOFT); y+=2; rule();
+  txt('Nome: '+VINFO.nome,12,'bold');
+  txt('Cognome: '+(VINFO.cognome||'(non indicato)'),12,'bold');
+  txt('Classe: '+(VINFO.classe||'(non indicata)'),12);
+  txt('Consegnata il: '+fmtDate(VINFO.consegna),12);
+  txt('Tentativo numero: '+VINFO.tent+(VINFO.tent>1?'  (attenzione: la verifica è stata rifatta su questo dispositivo)':''),11,'normal',VINFO.tent>1?KO:INK);
+  txt('Promemoria delle mosse aperto: '+(VINFO.memo?VINFO.memo+(VINFO.memo===1?' volta':' volte'):'mai'),11);
+  y+=2;
+  need(30);J.setDrawColor.apply(J,PRI);J.setLineWidth(.6);J.rect(M,y,W-2*M,27);y+=7;
+  txt('Esercizi 1-4 (correzione automatica): '+s+' / '+VAUTO,12,'bold',INK,4);
+  txt('Esercizio 5, con parole tue (valuta il docente): ____ / '+VOPEN,12,'bold',INK,4);
+  txt('Totale: ____ / '+VTOT+'        Voto: ______',12,'bold',INK,4); y+=6;
+  VX.forEach(function(ex,e){
+    if(ex.open)return;
+    var tot=ex.items.reduce(function(t,it){return t+it.pts},0);
+    need(16);y+=3;txt((e+1)+'. '+ex.name+'  ('+tot+' punti)',13,'bold',PRI);
+    ex.items.forEach(function(it){
+      var p=itemPts(it), a=A(it.id);
+      need(26);txt('Domanda '+(it.j+1)+'  ·  punti '+p+' su '+it.pts,11,'bold',SOFT);
+      rowsFor(it).forEach(function(r){
+        if(r[1]===null){txt(r[0],11,'bold');return}
+        txt(r[0]+'   '+(r[1]?'[giusto]':'[da rivedere]'),11,'normal',r[1]?OK:KO,4);
+        if(!r[1])txt(r[2],10,'normal',SOFT,8)});
+      if(a.pass){txt('Passaggi scritti dallo studente: '+a.pass,10,'italic',INK,4)}
+      y+=2;
+    });
+  });
+  J.addPage();y=M;
+  var O=A('open');
+  txt('5. Con parole tue  ('+VOPEN+' punti, valuta il docente)',13,'bold',PRI);y+=2;
+  OPENQ.forEach(function(f,i){
+    need(30);txt((i+1)+'. '+f[1],12,'bold',PRI);txt(f[2],10,'normal',SOFT);txt(O[f[0]]||'(nessuna risposta)',11.5,'normal',O[f[0]]?INK:KO,4);
+    y+=1;txt('Punti:   0     1     2',11,'bold',SOFT,4);y+=3});
+  rule();
+  txt('Criteri (4 punti). Domanda 1: 2 punti se racconta le mosse nell\'ordine giusto con parole proprie (per esempio: «prima tolgo 15 da tutte e due le parti, poi divido per 2, alla fine x = 20»); 1 punto se racconta una mossa sola o le mette in ordine sbagliato; 0 se manca. Domanda 2: 2 punti se sostituisce il risultato, fa i due calcoli e dice se viene uguale; 1 punto se il controllo è solo in parte; 0 se manca. Si valuta il ragionamento detto con parole proprie, non la forma.',10,'normal',SOFT);
+  y+=4;txt('Note del docente:',11,'bold');
+  for(var i=0;i<5;i++){need(9);y+=3;J.setDrawColor(197,206,217);J.line(M,y,W-M,y);y+=5}
+  var n=J.getNumberOfPages();for(var p=1;p<=n;p++){J.setPage(p);J.setFont('helvetica','normal');J.setFontSize(9);J.setTextColor.apply(J,SOFT);
+    J.text(pt(fullName()+(VINFO.classe?' · '+VINFO.classe:'')+' · Verifica: equazioni di primo grado · pagina '+p+' di '+n),M,297-8)}
+  var fn='verifica-equazioni-'+(fullName()||'alunno').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.pdf';
+  J.save(fn);
+}
+function printFallback(){
+  var w=window.open('','_blank');if(!w)return;
+  var s=score(), O=A('open');
+  var h='<html lang="it"><head><meta charset="utf-8"><title>Verifica '+esc(fullName())+'</title><style>body{font-family:Verdana,Arial,sans-serif;font-size:13pt;line-height:1.5;margin:18mm}h1{font-size:18pt}h2{font-size:14pt;margin-top:1.2em}.ok{color:#1D6B33}.ko{color:#A62828}</style></head><body>'+
+   '<h1>Verifica: equazioni di primo grado</h1><p><b>Nome:</b> '+esc(VINFO.nome)+'<br><b>Cognome:</b> '+esc(VINFO.cognome)+'<br><b>Classe:</b> '+esc(VINFO.classe)+'<br><b>Consegnata il:</b> '+fmtDate(VINFO.consegna)+'<br><b>Tentativo:</b> '+VINFO.tent+'<br><b>Promemoria aperto:</b> '+(VINFO.memo||0)+'</p><p><b>Esercizi 1-4: '+s+' / '+VAUTO+'. Esercizio 5: ____ / '+VOPEN+'. Totale: ____ / '+VTOT+'</b></p>';
+  VX.forEach(function(ex,e){if(ex.open)return;h+='<h2>'+(e+1)+'. '+ex.name+'</h2>';ex.items.forEach(function(it){var a=A(it.id);
+    h+='<p>'+rowsFor(it).map(function(r){return r[1]===null?'<b>'+esc(pt(r[0]))+'</b>':'<span class="'+(r[1]?'ok':'ko')+'">'+esc(pt(r[0]))+(r[1]?' (giusto)':' (da rivedere. '+esc(pt(r[2]))+')')+'</span>'}).join('<br>')+(a.pass?'<br><i>Passaggi: '+esc(a.pass)+'</i>':'')+'</p>'})});
+  h+='<h2>5. Con parole tue</h2>'+OPENQ.map(function(f){return '<p><b>'+f[1]+':</b> '+esc(O[f[0]]||'(nessuna risposta)')+'</p>'}).join('')+'<\/body><\/html>';
+  w.document.write(h);w.document.close();w.focus();w.print();
+}
+function vRender(){
+  var it=VQ[S.v];
+  var dots='';VQ.forEach(function(q,i){dots+='<span class="'+(i===S.v?'on':(answered(q)?'past':''))+'"></span>'});
+  stage.innerHTML='<p class="count"><span class="dots" aria-hidden="true">'+dots+'</span>Domanda '+(S.v+1)+' di '+VQ.length+'</p><article class="card" id="card"></article>';
+  var last=S.v===VQ.length-1;
+  navSet('Indietro',S.v>0,last?'Vado al riepilogo':'Avanti',true,answered(it)?(locked()?'Verifica già consegnata: le risposte non si cambiano.':'Risposta salvata. Puoi cambiarla fino alla consegna.'):'Puoi rispondere adesso o tornare dopo.');
+  vQuestion(document.getElementById('card'),it);
+  focusTitle();
+}
+
+/* ---------- schermate ---------- */
+function home(){
+  stage.innerHTML='<article class="card">'+kick('Matematica','book')+'<h2>Equazioni di primo grado</h2>'+
+   '<p>Qui trovi quattro parti, in questo ordine:</p><ol class="steps"><li><b>Il ripasso</b>: 7 carte. La bilancia, la regola d’oro, le mosse.</li><li><b>L’allenamento in classe</b>: 6 equazioni. La pagina ti dice se la mossa va bene.</li><li><b>A casa</b>: 6 equazioni uguali come tipo, da fare da solo. C’è anche il foglio da stampare.</li><li><b>La verifica</b>: 5 esercizi. Alla fine scarichi un PDF da consegnare al prof.</li></ol>'+
+   '<p>Puoi ascoltare ogni pagina con il pulsante '+ic('speaker')+' «Ascolta». Puoi ingrandire il testo con A+. Puoi usare la calcolatrice.</p>'+
+   '<div class="homebtns"><button type="button" class="nav primary" id="go-start">Comincio il ripasso '+ic('arrow')+'</button><button type="button" class="nav" id="go-prac">'+ic('school')+'Vado all’allenamento</button><button type="button" class="nav" id="go-casa">'+ic('house')+'Vado alla parte a casa</button><button type="button" class="nav" id="go-ver">'+ic('pencil')+'Vado alla verifica</button></div></article>';
+  document.getElementById('go-start').onclick=function(){S.screen='card';S.c=0;render()};
+  document.getElementById('go-prac').onclick=function(){S.set='classe';S.screen='pintro';render()};
+  document.getElementById('go-casa').onclick=function(){S.set='casa';S.screen='pintro';render()};
+  document.getElementById('go-ver').onclick=goVer;
+  focusTitle();
+}
+function render(){
+  stopSpeak();
+  document.body.classList.toggle('nonav',['card','vq','prac'].indexOf(S.screen)<0);
+  stripDraw(); mainEl.scrollTop=0;
+  if(S.screen==='home') return home();
+  if(S.screen==='pintro') return pIntro();
+  if(S.screen==='prac') return pRender();
+  if(S.screen==='vintro') return vIntro();
+  if(S.screen==='vreview') return vReview();
+  if(S.screen==='vdone') return vDone();
+  if(S.screen==='vq') return vRender();
+  var r=R[S.c];
+  var dots='';for(var i=0;i<R.length;i++)dots+='<span class="'+(i===S.c?'on':(i<S.c?'past':''))+'"></span>';
+  stage.innerHTML='<p class="count"><span class="dots" aria-hidden="true">'+dots+'</span>Carta '+(S.c+1)+' di '+R.length+'</p><article class="card" id="card">'+r.html()+'</article>';
+  navSet('Indietro',S.c>0,S.c===R.length-1?'Vado all’allenamento':'Avanti',true,'');
+  focusTitle();
+}
+
+/* ---------- navigazione ---------- */
+function goVer(){var f=-1;for(var i=0;i<VQ.length;i++){if(!answered(VQ[i])){f=i;break}}S.v=f<0?0:f;S.screen='vintro';render()}
+nextB.onclick=function(){
+  if(S.screen==='vq'){if(S.v<VQ.length-1){S.v++}else{S.screen='vreview'}return render()}
+  if(S.screen==='prac'){if(S.i<5){S.i++;pReset()}else{S.screen='pintro'}return render()}
+  if(S.c<R.length-1){S.c++;return render()}
+  S.set='classe';S.screen='pintro';render();
+};
+backB.onclick=function(){
+  if(S.screen==='vq'){if(S.v>0){S.v--;render()}return}
+  if(S.screen==='prac'){if(S.i>0){S.i--;pReset();render()}return}
+  if(S.c>0){S.c--;render()}};
+var verB=document.getElementById('ver-b'); verB.innerHTML=ic('pencil')+'Verifica'; verB.onclick=goVer;
+var homeB=document.getElementById('home-b'); homeB.innerHTML=ic('home')+'Inizio';
+homeB.onclick=function(){S.screen='home';render()};
+
+/* ---------- testo più grande ---------- */
+var fs=parseInt(st('fs')||'20',10);
+function setFs(v){fs=Math.max(16,Math.min(28,v));document.documentElement.style.setProperty('--fs',fs+'px');st('fs',fs)}
+setFs(fs);
+document.getElementById('fs-up').onclick=function(){setFs(fs+2)};
+document.getElementById('fs-down').onclick=function(){setFs(fs-2)};
+
+/* ---------- ascolto: le equazioni si leggono a parole ---------- */
+var speaking=false;
+function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}speaking=false;listenB.innerHTML=ic('speaker')+'<span>Ascolta</span>'}
+function speak(text){
+  if(!('speechSynthesis' in window)){why.textContent='Questo browser non può leggere ad alta voce.';return}
+  if(speaking){stopSpeak();return}
+  var u=new SpeechSynthesisUtterance(text.replace(/\s+/g,' '));u.lang='it-IT';u.rate=.9;
+  u.onend=stopSpeak;speechSynthesis.cancel();speechSynthesis.speak(u);speaking=true;listenB.innerHTML=ic('stop')+'<span>Ferma</span>';
+}
+listenB.onclick=function(){
+  var c=stage.querySelector('.card');if(!c)return;
+  var clone=c.cloneNode(true);
+  clone.querySelectorAll('details,textarea,input,svg,.legend').forEach(function(n){n.remove()});
+  clone.querySelectorAll('[role="img"][aria-label]').forEach(function(n){n.textContent=' '+n.getAttribute('aria-label')+'. '});
+  speak(clone.innerText.replace(/−/g,' meno ').replace(/ : /g,' diviso ').replace(/ · /g,' per ').replace(/(\d)x/g,'$1 x'));
+};
+
+var hs=location.hash;
+if(hs==='#verifica')goVer();else if(hs==='#allenamento'){S.set='classe';S.screen='pintro';render()}else if(hs==='#casa'){S.set='casa';S.screen='pintro';render()}else render();
+window.addEventListener('hashchange',function(){if(location.hash==='#verifica')goVer()});
+})();
+</script>
+<!-- integrazione sito: menu del sito isolato in Shadow DOM (vedi /lezioni-accessibili/assets/menu-lezioni.js). -->
+<script src="/assets/menu.js"></script>
+<script src="/lezioni-accessibili/assets/menu-lezioni.js"></script>
+</body>
+</html>
