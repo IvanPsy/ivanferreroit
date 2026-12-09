@@ -24,7 +24,7 @@ const menuConfig = {
         { label: 'Scuola', href: '/scuola/', match: ['/formazione/', '/digitale-inclusivo/', '/lezioni-accessibili/', '/dashboards/'] },
         { label: 'Psicoterapia', href: '/psicoterapia/' },
         { label: 'Osservatorio', href: '/osservatorio/' },
-        { label: 'Chi sono', href: '/chi-sono/', match: ['/archivio/', '/dialoghi/', '/bullismoonline/'] },
+        { label: 'Chi sono', href: '/chi-sono/', match: ['/archivio/', '/dialoghi/', '/bullismoonline/', '/come-lavoro/'] },
         { label: 'Contatti', href: '/#contatti' }
     ]
 };
