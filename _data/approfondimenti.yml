@@ -24,6 +24,11 @@ sections:
     tag_class: tag-analisi
     cards:
 
+      - title: "Né panico né assoluzione"
+        url: /dashboards/ne-panico-ne-assoluzione-with-menu.html
+        tag_label: "Cyberpsicologia · Sintesi"
+        description: "Social, videogiochi e intelligenza artificiale secondo la ricerca: i numeri, le fonti e i loro limiti in una pagina, con una vista rapida da consultare al volo."
+
       - title: "Beyond Digital Determinism"
         url: /dashboards/beyond-digital-determinism-with-menu.html
         tag_label: "Cyberpsicologia"

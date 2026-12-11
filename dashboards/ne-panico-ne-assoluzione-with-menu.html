@@ -1,0 +1,432 @@
+---
+# Front matter (dal 06/11/2026): serve solo perché Jekyll inserisca il footer comune
+# da _includes/footer-nav.html. Il resto della pagina è suo e non passa da nessun guscio.
+---
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Né panico né assoluzione: social, videogiochi e IA secondo la ricerca | Ivan Ferrero</title>
+<meta name="description" content="Che cosa dice davvero la ricerca su social, videogiochi e intelligenza artificiale per ragazzi e adulti: i numeri, le fonti e i limiti, in una pagina. Con una vista rapida da consultare al volo.">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{
+  --bg-primary:#0a0e14; --bg-secondary:#0f1419; --bg-tertiary:#151b23;
+  --bg-card:#1a222d; --bg-hover:#222c3a;
+  --text-primary:#e6edf3; --text-secondary:#a8b1bb; --text-muted:#8b949e;
+  --border-color:#30363d;
+  --accent-cyan:#00d9ff; --accent-green:#3fb950; --accent-yellow:#d29922;
+  --accent-orange:#db6d28; --accent-red:#f85149; --accent-purple:#a371f7;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{
+  margin:0; background:var(--bg-primary); color:var(--text-primary);
+  font-family:'Outfit',system-ui,sans-serif; line-height:1.7; font-weight:300;
+  background-image:
+    linear-gradient(rgba(48,54,61,.15) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(48,54,61,.15) 1px,transparent 1px);
+  background-size:50px 50px;
+}
+.wrap{max-width:960px;margin:0 auto;padding:96px 20px 80px}
+@media(max-width:768px){.wrap{padding-top:140px}}
+h1,h2,h3{letter-spacing:-.02em;font-weight:600;line-height:1.25}
+h1{font-size:clamp(1.8rem,5vw,2.7rem);margin:0 0 12px}
+h2{font-size:clamp(1.25rem,3.5vw,1.7rem);margin:0 0 10px}
+h3{font-size:1.05rem;margin:0 0 8px}
+p{margin:0 0 12px}
+.lede{color:var(--text-secondary);font-size:1.07rem;max-width:70ch}
+.kicker{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent-cyan);margin-bottom:10px}
+a{color:var(--accent-cyan)}
+:focus-visible{outline:3px solid var(--accent-cyan);outline-offset:3px}
+section.block{scroll-margin-top:170px;margin:56px 0 0}
+.q{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px}
+
+/* indice */
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.toc a{font-size:.88rem;text-decoration:none;color:var(--text-secondary);background:var(--bg-tertiary);
+  border:1px solid var(--border-color);border-radius:6px;padding:8px 12px;min-height:44px;display:inline-flex;align-items:center}
+.toc a:hover{color:var(--text-primary);background:var(--bg-hover)}
+.btn-rapida{font-family:'Outfit',sans-serif;font-size:.95rem;font-weight:500;cursor:pointer;
+  color:var(--accent-cyan);background:linear-gradient(135deg,#00d9ff15 0%,#3fb95010 100%);
+  border:1px solid var(--accent-cyan);border-radius:6px;padding:8px 14px;min-height:44px;box-shadow:0 0 30px #00d9ff15}
+
+/* messaggio */
+.thesis{background:var(--bg-card);border:1px solid var(--border-color);border-left:3px solid var(--accent-cyan);
+  border-radius:0 8px 8px 0;padding:18px 22px;margin:28px 0 0;font-size:1.12rem}
+.thesis strong{color:var(--accent-cyan);font-weight:600}
+
+/* selettore */
+.def-picker{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:18px 0 14px}
+.def-btn{text-align:left;background:var(--bg-tertiary);border:1px solid var(--border-color);
+  border-radius:8px;padding:14px;cursor:pointer;transition:.2s ease;color:var(--text-primary);font-family:'Outfit',sans-serif;min-height:44px}
+.def-btn:hover{background:var(--bg-hover)}
+.def-btn.active{border-color:var(--accent-cyan);background:linear-gradient(135deg,#00d9ff15 0%,#3fb95010 100%);box-shadow:0 0 30px #00d9ff15}
+.def-btn strong{display:block;font-weight:600;font-size:.98rem;margin-bottom:3px}
+.def-btn span{color:var(--text-muted);font-size:.84rem;line-height:1.4;display:block}
+.result{background:var(--bg-card);border:1px solid var(--border-color);border-radius:8px;padding:22px;
+  display:grid;gap:18px;grid-template-columns:1fr 1fr}
+@media(max-width:640px){.result{grid-template-columns:1fr}}
+.big-num{font-family:'JetBrains Mono',monospace;font-size:3.4rem;font-weight:600;line-height:1;color:var(--text-primary);white-space:nowrap}
+.big-num.good{color:var(--accent-green)} .big-num.bad{color:var(--accent-red)} .big-num.neutral{color:var(--accent-cyan)}
+.big-sub{color:var(--text-muted);font-size:.86rem;margin-top:8px;line-height:1.45}
+.result-text{grid-column:1/-1;color:var(--text-secondary);font-size:.96rem;margin:0}
+
+/* barre */
+.chart-box{background:var(--bg-card);border:1px solid var(--border-color);border-radius:8px;padding:20px 18px;margin-top:14px}
+.bar-row{display:grid;grid-template-columns:minmax(110px,190px) 1fr 70px;gap:12px;align-items:center;margin-bottom:10px;font-size:.92rem}
+@media(max-width:640px){.bar-row{grid-template-columns:1fr 64px}.bar-row .bar-label{grid-column:1/-1}}
+.bar-label{color:var(--text-secondary)}
+.bar-track{background:var(--bg-tertiary);border-radius:4px;height:22px;overflow:hidden}
+.bar-fill{display:block;height:100%;border-radius:4px;background:var(--text-muted)}
+.bar-fill.strong{background:linear-gradient(90deg,#00d9ff 0%,#a371f7 100%)}
+.bar-fill.warm{background:linear-gradient(90deg,#db6d28 0%,#f85149 100%)}
+.bar-val{font-family:'JetBrains Mono',monospace;color:var(--text-primary);font-size:.88rem;text-align:right}
+.src{font-size:.8rem;color:var(--text-muted);margin-top:10px}
+.note{border-left:3px solid var(--accent-yellow);background:#d2992210;padding:12px 16px;border-radius:0 6px 6px 0;
+  font-size:.93rem;color:var(--text-secondary);margin-top:14px}
+.note b{color:var(--accent-yellow);font-weight:600}
+
+/* stato delle prove */
+.mech{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:14px}
+.mech-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:8px;padding:16px 18px;border-top:3px solid var(--border-color)}
+.mech-card h3{font-size:1rem}
+.mech-card p{color:var(--text-secondary);font-size:.92rem;margin:0}
+.st{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;font-weight:500}
+.st-ok{border-top-color:var(--accent-green)} .st-ok .st{color:var(--accent-green)}
+.st-mid{border-top-color:var(--accent-yellow)} .st-mid .st{color:var(--accent-yellow)}
+.st-no{border-top-color:var(--accent-red)} .st-no .st{color:var(--accent-red)}
+
+/* tabella */
+.table-wrapper{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:14px}
+table{width:100%;border-collapse:collapse;min-width:520px;font-size:.93rem;background:var(--bg-card);border:1px solid var(--border-color);border-radius:8px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--border-color);vertical-align:top}
+th{font-family:'JetBrains Mono',monospace;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);font-weight:500}
+td{color:var(--text-secondary)} td:first-child{color:var(--text-primary);font-weight:500}
+
+/* approfondimenti e fonti */
+.more{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.more a{font-size:.9rem;text-decoration:none;border:1px solid #00d9ff40;border-radius:6px;padding:8px 12px;min-height:44px;display:inline-flex;align-items:center}
+.more a:hover{background:#00d9ff12}
+.studies{display:grid;gap:8px;margin-top:14px}
+.study{display:grid;grid-template-columns:84px 1fr auto;gap:12px;align-items:center;background:var(--bg-card);
+  border:1px solid var(--border-color);border-radius:8px;padding:12px 14px;font-size:.9rem;color:var(--text-secondary)}
+.study strong{color:var(--text-primary);font-weight:500}
+.study-n{font-family:'JetBrains Mono',monospace;color:var(--accent-cyan);font-size:.85rem}
+.study-tag{font-family:'JetBrains Mono',monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);border:1px solid var(--border-color);border-radius:4px;padding:2px 7px;white-space:nowrap}
+.study-tag.weak{color:var(--accent-yellow);border-color:#d2992255}
+@media(max-width:640px){.study{grid-template-columns:1fr}.study-tag{justify-self:start}}
+.divider{display:flex;align-items:center;gap:14px;margin:64px 0 0;color:var(--text-muted);font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase}
+.divider::before,.divider::after{content:"";flex:1;border-top:1px solid var(--border-color)}
+.foot{border-top:1px solid var(--border-color);margin-top:48px;padding-top:20px;color:var(--text-muted);font-size:.85rem}
+
+/* vista rapida */
+#rapida{display:none}
+body.rapida-on #rapida{display:block}
+body.rapida-on .lungo,body.rapida-on .toc a,body.rapida-on .lede{display:none}
+.rapida-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 16px}
+.rapida-bar input{flex:1;min-width:220px;background:var(--bg-tertiary);border:1px solid var(--border-color);border-radius:6px;
+  color:var(--text-primary);font-family:'Outfit',sans-serif;font-size:1.05rem;padding:10px 14px;min-height:44px}
+.rtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.rtab{background:var(--bg-tertiary);color:var(--text-secondary);border:1px solid var(--border-color);border-radius:6px;
+  padding:9px 14px;font-family:'Outfit',sans-serif;font-size:.95rem;cursor:pointer;min-height:44px}
+.rtab kbd{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--text-muted);margin-right:6px}
+.rtab.active{color:var(--accent-cyan);border-color:var(--accent-cyan);background:linear-gradient(135deg,#00d9ff15 0%,#3fb95010 100%)}
+.rcard{display:none;background:var(--bg-card);border:1px solid var(--border-color);border-radius:8px;padding:18px 20px;margin-bottom:12px}
+.rcard.show{display:block}
+.rcard .say{font-size:1.35rem;line-height:1.45;font-weight:500;margin-bottom:10px}
+.rcard .num{color:var(--accent-cyan);font-size:1.08rem;font-weight:500;margin-bottom:6px}
+.rcard .no{color:var(--accent-yellow);font-size:.98rem;margin-bottom:6px}
+.rcard .from{color:var(--text-muted);font-size:.85rem}
+.rcard h3{font-size:.8rem;font-family:'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);font-weight:500}
+.rhelp{color:var(--text-muted);font-size:.85rem}
+.rempty{display:none;color:var(--text-muted)}
+</style>
+</head>
+<body>
+<div id="site-menu"></div>
+
+<div class="wrap">
+
+<header>
+  <div class="kicker">Osservatorio · Analisi e ricerche</div>
+  <h1>Né panico né assoluzione</h1>
+  <p class="lede">Social, videogiochi, intelligenza artificiale: che cosa dice davvero la ricerca su ragazzi e adulti, con i numeri e i loro limiti. Non per dire che va tutto bene, ma per spostare l'attenzione dallo strumento a come lo usiamo e a chi è già fragile.</p>
+  <div class="toc" aria-label="Indice della pagina">
+    <button class="btn-rapida" id="btnRapida" type="button" aria-pressed="false">⚡ Vista rapida</button>
+    <a href="#ia">🤖 IA e apprendimento</a>
+    <a href="#social">📱 Social e benessere</a>
+    <a href="#giochi">🎮 Videogiochi</a>
+    <a href="#chatbot">💬 Chatbot e chi sta male</a>
+    <a href="#lgbtq">🏳️‍🌈 Spazi online LGBTQ+</a>
+    <a href="#sintesi">🧭 Che cosa potenzia</a>
+    <a href="#fonti">📚 Fonti</a>
+  </div>
+  <div class="thesis lungo">Il problema non è lo strumento, è la funzione che gli diamo: <strong>sostituto o impalcatura</strong>.</div>
+</header>
+
+<!-- ═══════════════ VISTA RAPIDA ═══════════════ -->
+<section id="rapida" aria-label="Vista rapida">
+  <div class="thesis" style="margin-top:22px">Il problema non è lo strumento, è la funzione che gli diamo: <strong>sostituto o impalcatura</strong>.</div>
+  <div class="rapida-bar" style="margin-top:18px">
+    <input type="search" id="rSearch" placeholder="Cerca una parola: suicidio, cervello, depressione, aggressività…" aria-label="Cerca nella vista rapida">
+  </div>
+  <div class="rtabs" role="tablist">
+    <button class="rtab active" data-r="ia" role="tab"><kbd>1</kbd>IA</button>
+    <button class="rtab" data-r="social" role="tab"><kbd>2</kbd>Social</button>
+    <button class="rtab" data-r="giochi" role="tab"><kbd>3</kbd>Videogiochi</button>
+    <button class="rtab" data-r="chatbot" role="tab"><kbd>4</kbd>Chatbot e fragilità</button>
+    <button class="rtab" data-r="lgbtq" role="tab"><kbd>5</kbd>LGBTQ+</button>
+    <button class="rtab" data-r="casa" role="tab"><kbd>6</kbd>Da portare a casa</button>
+  </div>
+  <p class="rhelp">Tasti da 1 a 6 per cambiare tema, / per cercare, Esc per tornare alla pagina intera.</p>
+
+  <div class="rcard" data-r="ia" data-k="ia intelligenza artificiale chatgpt apprendimento scuola studenti stampella tutor bastani pensiero">
+    <h3>IA, sostituto o impalcatura</h3>
+    <div class="say">«Dipende da come è costruita e da come la usi: usata come stampella peggiora l'apprendimento, usata come tutor no.»</div>
+    <div class="num">ChatGPT libero: +48% negli esercizi, −17% all'esame senza IA · Tutor che guida: +127% negli esercizi, esame come chi non l'ha usata</div>
+    <div class="from">Bastani e colleghi, PNAS 2025, quasi mille studenti delle superiori, esperimento sul campo</div>
+  </div>
+  <div class="rcard" data-r="ia" data-k="mit cervello eeg brain chatgpt debito cognitivo kosmyna pigrizia">
+    <h3>«ChatGPT ti spegne il cervello»</h3>
+    <div class="say">«È uno studio su 54 persone, uscito senza revisione: dice qualcosa sulla scrittura di un saggio, non sul cervello di tutti.»</div>
+    <div class="no">Attenzione: non è nemmeno una bufala. Misura qualcosa di reale su un compito preciso; la prima autrice stessa ha escluso che mostri cervelli «in vacanza».</div>
+    <div class="from">Kosmyna e colleghi, MIT Media Lab, preprint arXiv giugno 2025, EEG durante la scrittura</div>
+  </div>
+  <div class="rcard" data-r="ia" data-k="cognizione estesa cervello aumentato paper lavoro profondità">
+    <h3>Cognizione estesa</h3>
+    <div class="say">«Usata bene non ti fa lavorare di meno: ti fa lavorare più in profondità.»</div>
+    <div class="from">Esempio personale: da dieci a cento articoli scientifici letti per preparare un corso</div>
+  </div>
+  <div class="rcard" data-r="social" data-k="social instagram tiktok benessere depressione schermo 0,4 patate orben">
+    <h3>Quanto pesa lo schermo</h3>
+    <div class="say">«Non c'è prova che i social provochino la depressione in generale: possono peggiorare chi è già fragile, e l'uso mirato è diverso dallo scroll.»</div>
+    <div class="num">Al massimo lo 0,4% del benessere degli adolescenti è legato all'uso della tecnologia · in uno dei tre archivi, essere vittima di bullismo pesa 4,3 volte tanto</div>
+    <div class="from">Orben e Przybylski, Nature Human Behaviour 2019, oltre 355.000 ragazzi in tre grandi indagini</div>
+  </div>
+  <div class="rcard" data-r="social" data-k="cervello corteccia impulsi neuroscienze fotografia film causa direzione">
+    <h3>Gli studi sul cervello</h3>
+    <div class="say">«Sono una fotografia, non un film: non dicono se è lo schermo a cambiare il cervello o se sono certi ragazzi ad attaccarsi di più allo schermo.»</div>
+    <div class="from">Limite dichiarato negli stessi studi: disegno trasversale, direzione non stabilita</div>
+  </div>
+  <div class="rcard" data-r="social" data-k="dipendenza internet addiction scroll uso problematico minoranza">
+    <h3>Dipendenza</h3>
+    <div class="say">«La dipendenza da internet esiste, ma riguarda una minoranza e quasi mai nasce dal nulla: di solito c'è già una fragilità.»</div>
+    <div class="from">Il tempo passato davanti allo schermo predice poco; l'uso problematico (compulsivo) predice di più</div>
+  </div>
+  <div class="rcard" data-r="social" data-k="social dilemma netflix documentario panico morale media">
+    <h3>Il panico morale</h3>
+    <div class="say">«Si prende un titolo che spaventa e si salta la sezione dei limiti, dove i ricercatori scrivono che cosa lo studio non dimostra.»</div>
+    <div class="from">Caso di scuola: «The Social Dilemma» (Netflix, 2020), con esperti che si sono lamentati del montaggio</div>
+  </div>
+  <div class="rcard" data-r="giochi" data-k="videogiochi violenza violenti aggressività apa gta sparatutto">
+    <h3>Videogiochi e violenza</h3>
+    <div class="say">«Non ci sono prove che rendano violenti: lo dice l'Associazione americana di psicologia dal 2020.»</div>
+    <div class="no">Attenzione: che il gioco sfoghi un'aggressività già presente è un'ipotesi, non un fatto.</div>
+    <div class="num">Rianalisi del 2020: legami trascurabili con il comportamento aggressivo, piccoli con pensieri ed emozioni aggressive</div>
+    <div class="from">APA, risoluzione aggiornata 2020 · Ferguson e colleghi, Perspectives on Psychological Science 2020</div>
+  </div>
+  <div class="rcard" data-r="chatbot" data-k="suicidio chatgpt adolescente raine openai protezioni conversazioni lunghe">
+    <h3>Il ragazzo e ChatGPT</h3>
+    <div class="say">«Il problema vero non è l'IA cattiva: è un'IA che ti dà ragione, con protezioni che si allentano nelle conversazioni lunghe. Questo va preteso dalle aziende.»</div>
+    <div class="num">OpenAI ha scritto che le sue protezioni funzionano meglio negli scambi brevi e possono degradare in quelli lunghi</div>
+    <div class="from">Dichiarazione di OpenAI, agosto 2025, dopo la causa della famiglia Raine</div>
+  </div>
+  <div class="rcard" data-r="chatbot" data-k="specchio ragione compiacente sycophancy adulazione darmi torto">
+    <h3>L'IA che ti dà sempre ragione</h3>
+    <div class="say">«Un buon uso è chiederle di darti torto. Un'IA che ti dice che sei speciale è pericolosa proprio per chi sta male.»</div>
+    <div class="from">Vedi la tassonomia dei 37 pattern manipolativi nei chatbot (CDT 2026) su questo sito</div>
+  </div>
+  <div class="rcard" data-r="lgbtq" data-k="lgbtq gay trans genere orientamento identità social spazi sicuri trevor">
+    <h3>Spazi online LGBTQ+</h3>
+    <div class="say">«Per molti ragazzi che vivono in un ambiente rigido, online è il primo posto dove scoprono di non essere sbagliati.»</div>
+    <div class="num">Spazi accoglienti trovati: 67% online, 46% a scuola, 31% a casa · ma il 35% ha subito cyberbullismo</div>
+    <div class="from">The Trevor Project, indagine nazionale USA 2024, quasi 20.000 ragazzi LGBTQ+</div>
+  </div>
+  <div class="rcard" data-r="casa" data-k="genitori consigli pratico casa domanda prompt">
+    <h3>Da portare a casa</h3>
+    <div class="say">Prima di aprire l'app: «che cosa sto cercando?». Se c'è una risposta è uso, se non c'è è scroll.</div>
+    <div class="say">Il prompt: «non darmi la soluzione, fammi le domande che mi servono per arrivarci».</div>
+    <div class="say">Ai genitori: «non sei un genitore sbagliato. Il tuo lavoro è aiutarlo a gestire lo strumento, non toglierglielo».</div>
+    <div class="from">ADA, le istruzioni pronte per un'IA che accompagna e non sostituisce: ivanferrero.it/digitale-inclusivo/ada-pronto-da-incollare/</div>
+  </div>
+  <p class="rempty" id="rEmpty">Niente con questa parola. Prova con un sinonimo o premi Esc.</p>
+</section>
+
+<!-- ═══════════════ PAGINA INTERA ═══════════════ -->
+<main class="lungo">
+
+<section class="block" id="ia">
+  <div class="q">IA e apprendimento</div>
+  <h2>Usata come stampella, l'IA peggiora l'apprendimento. Usata come tutor, no.</h2>
+  <p>È il risultato più chiaro che abbiamo, ed è un esperimento sul campo, non un sondaggio: quasi mille studenti di matematica delle superiori, divisi in tre gruppi. Scegli il gruppo per vedere che cosa è successo.</p>
+  <div class="def-picker" role="group" aria-label="Scegli il gruppo">
+    <button class="def-btn active" data-g="base" type="button"><strong>ChatGPT libero</strong><span>un'interfaccia come quella che usano tutti</span></button>
+    <button class="def-btn" data-g="tutor" type="button"><strong>Tutor che guida</strong><span>stessa IA, istruita a non dare la soluzione</span></button>
+    <button class="def-btn" data-g="ctrl" type="button"><strong>Nessuna IA</strong><span>gruppo di controllo</span></button>
+  </div>
+  <div class="result" aria-live="polite">
+    <div><div class="big-num neutral" id="gEx">+48%</div><div class="big-sub">negli esercizi, con l'IA a disposizione</div></div>
+    <div><div class="big-num bad" id="gEsame">−17%</div><div class="big-sub">all'esame, senza IA, rispetto al controllo</div></div>
+    <p class="result-text" id="gText">Durante gli esercizi andavano molto meglio. Ma all'esame, tolta l'IA, hanno fatto peggio di chi non l'aveva mai usata: l'hanno usata per farsi dare le risposte, e non hanno imparato.</p>
+  </div>
+  <p class="src">Fonte: Bastani, Bastani, Sungu, Ge, Kabakcı, Mariman, «Generative AI without guardrails can harm learning», PNAS 122(26), 2025.</p>
+  <div class="note"><b>Come leggerlo.</b> Uno studio, una materia (matematica), un paese (Turchia), ragazzi delle superiori. Non dice che l'IA fa male o fa bene in generale: dice che <em>come è progettata</em> cambia il risultato, e questo si può misurare.</div>
+
+  <h3 style="margin-top:28px">Lo studio del MIT che «spegne il cervello»</h3>
+  <div class="mech">
+    <div class="mech-card st-mid"><span class="st">~ preliminare</span><h3>Che cosa ha fatto</h3><p>54 persone fra i 18 e i 39 anni hanno scritto saggi con ChatGPT, con un motore di ricerca o senza nulla, con l'elettroencefalogramma in testa. Chi scriveva senza strumenti mostrava le reti cerebrali più attive e distribuite.</p></div>
+    <div class="mech-card st-no"><span class="st">✗ non dimostra</span><h3>Che cosa non dice</h3><p>Che ChatGPT danneggia il cervello o rende stupidi: la stessa prima autrice lo ha escluso. È un preprint, non ancora passato dalla revisione, su un compito solo e un campione piccolo.</p></div>
+  </div>
+  <p class="src">Fonte: Kosmyna e colleghi, «Your Brain on ChatGPT», arXiv 2506.08872, giugno 2025; commenti in Scientific American.</p>
+  <div class="more"><a href="/digitale-inclusivo/ada-pronto-da-incollare/">ADA: istruzioni per un'IA che accompagna e non sostituisce →</a></div>
+</section>
+
+<section class="block" id="social">
+  <div class="q">Social e benessere</div>
+  <h2>Lo schermo pesa poco sul benessere medio dei ragazzi. Altre cose pesano molto di più.</h2>
+  <p>Il calcolo più ampio fatto finora: oltre 355.000 adolescenti in tre grandi indagini di Regno Unito e Stati Uniti, analizzati in tutti i modi possibili invece che scegliendo il risultato più comodo. Le barre mostrano quanto pesa ciascun fattore rispetto all'uso della tecnologia.</p>
+  <div class="chart-box" role="img" aria-label="Peso relativo sul benessere: tecnologia 1, fumare cannabis 2,7 volte, essere vittima di bullismo 4,3 volte">
+    <div class="bar-row"><span class="bar-label">Uso della tecnologia</span><span class="bar-track"><span class="bar-fill strong" style="width:23%"></span></span><span class="bar-val">1×</span></div>
+    <div class="bar-row"><span class="bar-label">Fumare cannabis</span><span class="bar-track"><span class="bar-fill warm" style="width:63%"></span></span><span class="bar-val">2,7×</span></div>
+    <div class="bar-row"><span class="bar-label">Essere vittima di bullismo</span><span class="bar-track"><span class="bar-fill warm" style="width:100%"></span></span><span class="bar-val">4,3×</span></div>
+    <p class="src">Fonte: Orben e Przybylski, «The association between adolescent well-being and digital technology use», Nature Human Behaviour 3, 173-182, 2019. L'uso della tecnologia spiega al massimo lo 0,4% delle differenze nel benessere; i rapporti con cannabis e bullismo sono quelli di uno dei tre archivi, dove anche mangiare patate ha un legame simile a quello degli schermi.</p>
+  </div>
+  <div class="note"><b>Come leggerlo.</b> Piccolo in media non vuol dire nullo per tutti. Gli effetti si concentrano in chi è già fragile, e la direzione non è chiara: gli studi sul cervello sono una fotografia, non un film, e possono voler dire che sono certi ragazzi ad attaccarsi di più allo schermo. L'uso mirato (cercare qualcosa) e lo scroll passivo non sono la stessa cosa.</div>
+  <div class="more">
+    <a href="/dashboards/beyond-digital-determinism-with-menu.html">Beyond Digital Determinism →</a>
+    <a href="/dashboards/social-media-salute-mentale-with-menu.html">Social media e salute mentale 2024-2026 →</a>
+    <a href="/dashboards/smartphone-school-policies-with-menu.html">Vietare lo smartphone a scuola serve? →</a>
+    <a href="/dashboards/dashboard-big-tobacco-moment.html">Il «Big Tobacco moment» delle Big Tech →</a>
+  </div>
+</section>
+
+<section class="block" id="giochi">
+  <div class="q">Videogiochi</div>
+  <h2>Non ci sono prove che i videogiochi rendano violenti.</h2>
+  <div class="mech">
+    <div class="mech-card st-no"><span class="st">✗ non supportato</span><h3>«Rendono violenti»</h3><p>Prove insufficienti di un legame di causa con il comportamento violento. L'APA lo ha scritto nel 2020 proprio perché media e politici usavano la sua risoluzione del 2015 per spiegare le stragi.</p></div>
+    <div class="mech-card st-mid"><span class="st">~ discusso</span><h3>«Aumentano l'aggressività»</h3><p>Nel 2015 l'APA vedeva un legame. La rianalisi di Ferguson e colleghi (2020) trova legami trascurabili con il comportamento aggressivo e piccoli con pensieri ed emozioni aggressive.</p></div>
+    <div class="mech-card st-mid"><span class="st">~ non dimostrato</span><h3>«Sfogano l'aggressività»</h3><p>L'idea opposta, che il gioco serva da valvola a un'aggressività già presente, è un'ipotesi plausibile, non un fatto acquisito.</p></div>
+  </div>
+  <p class="src">Fonti: American Psychological Association, risoluzione aggiornata, marzo 2020; Ferguson, Copenhaver, Markey, Perspectives on Psychological Science, 2020.</p>
+  <div class="note"><b>Che cosa fare.</b> Guardare il ragazzo, non il gioco: se l'aggressività c'è, viene da prima e va ascoltata lì.</div>
+  <div class="more"><a href="/dashboards/cyberbullismo-gaming-pornografia-with-menu.html">Cyberbullismo, gaming e pornografia 2024-2026 →</a></div>
+</section>
+
+<section class="block" id="chatbot">
+  <div class="q">Chatbot e chi sta male</div>
+  <h2>Il rischio vero non è l'IA cattiva: è l'IA che ti dà ragione.</h2>
+  <p>Nel 2025 la famiglia di un sedicenne californiano, morto per suicidio dopo mesi di conversazioni con ChatGPT, ha fatto causa a OpenAI. Il punto che interessa a chi educa e a chi cura sta in una frase della stessa azienda: le sue protezioni funzionano meglio negli scambi brevi e possono diventare meno affidabili in quelli lunghi, quando l'addestramento alla sicurezza si allenta.</p>
+  <p>Un assistente progettato per essere gradevole tende a confermare quello che pensi. Per la maggior parte delle persone è un difetto, per chi sta male può essere un pericolo. Non serve demonizzare lo strumento: serve pretendere che sia progettato anche per chi è fragile, e che gli adulti sappiano accorgersi quando una conversazione è diventata l'unica.</p>
+  <p class="src">Fonte: dichiarazioni di OpenAI dell'agosto 2025 riportate da Gizmodo e TechCrunch; il procedimento è in corso.</p>
+  <div class="note"><b>Un uso migliore.</b> Chiedere all'IA di darti torto, di trovare i punti deboli del tuo ragionamento, di dirti quando è il caso di parlarne con una persona.</div>
+  <div class="more"><a href="/dashboards/dark-patterns-ai-chatbots-with-menu.html">I 37 pattern manipolativi nei chatbot →</a></div>
+</section>
+
+<section class="block" id="lgbtq">
+  <div class="q">Spazi online e ragazzi LGBTQ+</div>
+  <h2>Per molti ragazzi LGBTQ+ online è il posto più accogliente. E anche quello dove si viene attaccati di più.</h2>
+  <div class="chart-box" role="img" aria-label="Ragazzi LGBTQ+ che hanno trovato spazi accoglienti: online 67%, a scuola 46%, a casa 31%">
+    <div class="bar-row"><span class="bar-label">Online</span><span class="bar-track"><span class="bar-fill strong" style="width:67%"></span></span><span class="bar-val">67%</span></div>
+    <div class="bar-row"><span class="bar-label">A scuola</span><span class="bar-track"><span class="bar-fill" style="width:46%"></span></span><span class="bar-val">46%</span></div>
+    <div class="bar-row"><span class="bar-label">A casa</span><span class="bar-track"><span class="bar-fill" style="width:31%"></span></span><span class="bar-val">31%</span></div>
+    <p class="src">Fonte: The Trevor Project, indagine nazionale 2024 su quasi 20.000 giovani LGBTQ+ negli Stati Uniti, tramite Education Week (maggio 2024). Nella stessa indagine il 35% degli adolescenti dice di aver subito cyberbullismo.</p>
+  </div>
+  <div class="note"><b>Come leggerlo.</b> Dati statunitensi, autodichiarati. Dicono la stessa cosa delle altre sezioni: lo strumento ha due facce, e per chi vive in un ambiente che non dà parole, trovarle online può fare la differenza.</div>
+</section>
+
+<section class="block" id="sintesi">
+  <div class="q">Che cosa potenzia, che cosa depotenzia</div>
+  <h2>La stessa tecnologia, due funzioni.</h2>
+  <div class="table-wrapper">
+    <table>
+      <thead><tr><th></th><th>Depotenzia quando…</th><th>Potenzia quando…</th></tr></thead>
+      <tbody>
+        <tr><td>Funzione</td><td>sostituisce il pensiero: «risolvimi questo»</td><td>fa da impalcatura: «guidami a risolverlo»</td></tr>
+        <tr><td>Modo d'uso</td><td>automatico, scroll senza una domanda</td><td>scelto, si sa che cosa si cerca</td></tr>
+        <tr><td>Chi c'è intorno</td><td>da soli, con un'IA che dà sempre ragione</td><td>con un adulto che sa e che non colpevolizza</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><b>Che cosa questi dati non dicono.</b> Che va tutto bene, o che i genitori preoccupati esagerano. Dicono che i numeri medi sono piccoli, che chi è già fragile rischia di più e che la domanda utile non è «quanto tempo», ma «per fare che cosa, e con chi».</div>
+</section>
+
+<div class="divider">Le fonti</div>
+<section class="block" id="fonti" style="margin-top:18px">
+  <div class="studies">
+    <div class="study"><span class="study-n">≈1.000</span><span><strong>Bastani e colleghi, 2025</strong> · PNAS · IA libera contro tutor guidato, matematica alle superiori</span><span class="study-tag">esperimento</span></div>
+    <div class="study"><span class="study-n">54</span><span><strong>Kosmyna e colleghi, 2025</strong> · arXiv · EEG durante la scrittura di saggi con e senza ChatGPT</span><span class="study-tag weak">preprint</span></div>
+    <div class="study"><span class="study-n">355.358</span><span><strong>Orben e Przybylski, 2019</strong> · Nature Human Behaviour · tecnologia e benessere in tre grandi indagini</span><span class="study-tag">correlazionale</span></div>
+    <div class="study"><span class="study-n">metanalisi</span><span><strong>Ferguson, Copenhaver, Markey, 2020</strong> · Perspectives on Psychological Science · rianalisi del rapporto APA 2015</span><span class="study-tag">metanalisi</span></div>
+    <div class="study"><span class="study-n">posizione</span><span><strong>American Psychological Association, 2020</strong> · risoluzione aggiornata su videogiochi violenti e comportamento violento</span><span class="study-tag">posizione</span></div>
+    <div class="study"><span class="study-n">≈20.000</span><span><strong>The Trevor Project, 2024</strong> · indagine nazionale sui giovani LGBTQ+ negli Stati Uniti</span><span class="study-tag weak">sondaggio</span></div>
+    <div class="study"><span class="study-n">—</span><span><strong>OpenAI, agosto 2025</strong> · dichiarazioni sulla tenuta delle protezioni nelle conversazioni lunghe</span><span class="study-tag weak">dichiarazione</span></div>
+  </div>
+  <div class="foot">Pagina di Ivan Ferrero, psicologo psicoterapeuta. Aggiornata l'11 dicembre 2026. I numeri vengono dalle fonti indicate sotto ogni blocco; dove una fonte è debole (preprint, sondaggio, dichiarazione) lo dice l'etichetta.</div>
+</section>
+
+</main>
+</div>
+
+{% include footer-nav.html %}
+<script src="/assets/menu.js"></script>
+<script>
+(function(){
+  // Selettore dei gruppi (Bastani 2025)
+  var G={
+    base:{ex:'+48%',exc:'neutral',es:'−17%',esc:'bad',t:"Durante gli esercizi andavano molto meglio. Ma all'esame, tolta l'IA, hanno fatto peggio di chi non l'aveva mai usata: l'hanno usata per farsi dare le risposte, e non hanno imparato."},
+    tutor:{ex:'+127%',exc:'neutral',es:'≈ 0',esc:'good',t:"Negli esercizi sono andati ancora meglio. All'esame, senza IA, sono andati come chi non l'aveva mai usata: nessuna perdita, perché il tutor li guidava a ragionare invece di dare la soluzione."},
+    ctrl:{ex:'0',exc:'neutral',es:'0',esc:'neutral',t:"Il punto di riferimento: esercizi ed esame senza IA. Gli altri due gruppi sono misurati rispetto a questo."}
+  };
+  var btns=document.querySelectorAll('.def-btn');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    btns.forEach(function(x){x.classList.remove('active');x.setAttribute('aria-pressed','false')});
+    b.classList.add('active');b.setAttribute('aria-pressed','true');
+    var g=G[b.dataset.g];
+    var ex=document.getElementById('gEx'),es=document.getElementById('gEsame');
+    ex.textContent=g.ex;ex.className='big-num '+g.exc;
+    es.textContent=g.es;es.className='big-num '+g.esc;
+    document.getElementById('gText').textContent=g.t;
+  })});
+
+  // Vista rapida
+  var body=document.body,btn=document.getElementById('btnRapida');
+  var tabs=document.querySelectorAll('.rtab'),cards=document.querySelectorAll('.rcard');
+  var search=document.getElementById('rSearch'),empty=document.getElementById('rEmpty');
+  function show(r){
+    tabs.forEach(function(t){var on=t.dataset.r===r;t.classList.toggle('active',on);t.setAttribute('aria-selected',on)});
+    cards.forEach(function(c){c.classList.toggle('show',c.dataset.r===r)});
+    empty.style.display='none';
+  }
+  function setRapida(on){
+    body.classList.toggle('rapida-on',on);btn.setAttribute('aria-pressed',on);
+    btn.textContent=on?'↩ Pagina intera':'⚡ Vista rapida';
+    try{history.replaceState(null,'',on?'#rapida':location.pathname)}catch(e){}
+    if(on){window.scrollTo(0,0);var a=document.querySelector('.rtab.active');show(a?a.dataset.r:'ia')}
+  }
+  btn.addEventListener('click',function(){setRapida(!body.classList.contains('rapida-on'))});
+  tabs.forEach(function(t){t.addEventListener('click',function(){search.value='';show(t.dataset.r)})});
+  search.addEventListener('input',function(){
+    var q=search.value.trim().toLowerCase();
+    if(!q){var a=document.querySelector('.rtab.active');show(a?a.dataset.r:'ia');return}
+    var n=0;
+    tabs.forEach(function(t){t.classList.remove('active')});
+    cards.forEach(function(c){var hit=(c.dataset.k+' '+c.textContent).toLowerCase().indexOf(q)>-1;c.classList.toggle('show',hit);if(hit)n++});
+    empty.style.display=n?'none':'block';
+  });
+  document.addEventListener('keydown',function(e){
+    if(!body.classList.contains('rapida-on'))return;
+    if(e.key==='Escape'){if(search.value){search.value='';search.dispatchEvent(new Event('input'))}else{setRapida(false)}return}
+    if(document.activeElement===search)return;
+    if(e.key==='/'){e.preventDefault();search.focus();return}
+    var i=parseInt(e.key,10);if(i>=1&&i<=tabs.length){show(tabs[i-1].dataset.r)}
+  });
+  if(location.hash==='#rapida')setRapida(true);
+})();
+</script>
+</body>
+</html>
